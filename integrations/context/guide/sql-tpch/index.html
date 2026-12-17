@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/integrations/context/guide/sql-tpch/">
+
 <link rel="icon" href="../../../../logo/logo.png">
 <link rel="stylesheet" href="../../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../../..">Home</a>
       <a class="ld-toptab" href="../../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../../../format/">Specification</a>
       <a class="ld-toptab" href="../../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab active" href="../../../">Integrations</a>
@@ -101,134 +102,6 @@
     <a href="../../../huggingface/">Home</a>
       
     <a href="../../../huggingface/examples/">Examples</a>
-  </div>
-        <div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Apache Spark</div>
-      
-    <a href="../../../spark/">Welcome</a>
-      
-    <a href="../../../spark/install/">Install</a>
-      
-    <a href="../../../spark/config/">Config</a>
-      
-    <a href="../../../spark/performance/">Performance</a>
-      
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>Operations</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DDL</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
-        
-    <a href="../../../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
-        
-    <a href="../../../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
-        
-    <a href="../../../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
-        
-    <a href="../../../spark/operations/ddl/create-table/">CREATE TABLE</a>
-        
-    <a href="../../../spark/operations/ddl/show-tables/">SHOW TABLES</a>
-        
-    <a href="../../../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
-        
-    <a href="../../../spark/operations/ddl/alter-table/">ALTER TABLE</a>
-        
-    <a href="../../../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
-        
-    <a href="../../../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
-        
-    <a href="../../../spark/operations/ddl/drop-table/">DROP TABLE</a>
-        
-    <a href="../../../spark/operations/ddl/create-index/">CREATE INDEX</a>
-        
-    <a href="../../../spark/operations/ddl/drop-index/">DROP INDEX</a>
-        
-    <a href="../../../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
-        
-    <a href="../../../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
-        
-    <a href="../../../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
-        
-    <a href="../../../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
-        
-    <a href="../../../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
-        
-    <a href="../../../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
-        
-    <a href="../../../spark/operations/ddl/create-tag/">CREATE TAG</a>
-        
-    <a href="../../../spark/operations/ddl/drop-tag/">DROP TAG</a>
-        
-    <a href="../../../spark/operations/ddl/show-tags/">SHOW TAGS</a>
-        
-    <a href="../../../spark/operations/ddl/optimize/">OPTIMIZE</a>
-        
-    <a href="../../../spark/operations/ddl/vacuum/">VACUUM</a>
-      </div>
-    </details>
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DQL</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../../spark/operations/dql/select/">SELECT</a>
-        
-    <a href="../../../spark/operations/dql/fts/">Full-Text Search</a>
-        
-    <a href="../../../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
-        
-    <a href="../../../spark/operations/dql/search/">SEARCH</a>
-        
-    <a href="../../../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
-      </div>
-    </details>
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DML</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../../spark/operations/dml/insert-into/">INSERT INTO</a>
-        
-    <a href="../../../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
-        
-    <a href="../../../spark/operations/dml/update/">UPDATE SET</a>
-        
-    <a href="../../../spark/operations/dml/delete/">DELETE FROM</a>
-        
-    <a href="../../../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
-        
-    <a href="../../../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
-      </div>
-    </details>
-      </div>
-    </details>
-      
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>Vendors</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../../spark/vendors/databricks/">Databricks</a>
-      </div>
-    </details>
   </div>
         <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Ray</div>
@@ -392,6 +265,10 @@
     <a href="../../design/using-datagen-store/">Using the datagen store</a>
         
     <a href="../../design/sql-owner-recovery/">SQL query owner recovery</a>
+        
+    <a href="../../design/sql-stage-cache/">SQL stage cache</a>
+        
+    <a href="../../design/sql-result-spool/">SQL result spool</a>
       </div>
     </details>
   </div>
@@ -567,6 +444,10 @@ wrong results) are recorded like every other run and never dropped.</p>
 <td>The server's statistics: planning, queueing, first-batch and execution times, rows, batches and bytes produced, distributed tasks (remote ones too), shuffle bytes and per-stage rows (task skew).</td>
 </tr>
 <tr>
+<td><code>race</code></td>
+<td>For a query submitted to race (<code>SQL_RACE</code>), its race from the final record: the primary and alternative modes, when the alternative started (<code>alternative_started_ms</code>, absent when it did not start, as for a query in <code>single</code> first whose streaming plan is not distributed), the <code>winner</code>, whose rows were returned and whose run <code>stats</code> describe (but for <code>peak_memory_bytes</code> and <code>planning_ms</code>, which describe the whole query), and what happened, how long the alternative's planning took included (see <a href="../sql/#racing">Racing</a>). Count the queries that raced by <code>alternative_started_ms</code>, not by <code>race</code>. Omitted when the query was not submitted to race, and in older samples.</td>
+</tr>
+<tr>
 <td><code>error</code>, <code>verified</code>, <code>mismatch</code></td>
 <td>The failure, or the verification result.</td>
 </tr>
@@ -665,6 +546,78 @@ writes it: 0.0001000000 at scale factor 1 (the validation value),
 <li><strong>Concurrency.</strong> <code>--streams 1</code> measures queries in isolation;
   <code>--streams N</code> measures them under load.</li>
 </ul>
+<h2 id="comparing-runs">Comparing runs<a class="headerlink" href="#comparing-runs" title="Permanent link">&para;</a></h2>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>lance-context-tpch<span class="w"> </span>compare<span class="w"> </span>before.jsonl<span class="w"> </span>after.jsonl<span class="w"> </span>--out<span class="w"> </span>comparison.json<span class="w"> </span>--fail-on-regression
+</span></code></pre></div>
+<p>summarizes two samples files and compares every label and mode they both
+have (runs are labelled with <code>--label</code>, <code>run</code> by default), query by query:
+the median end-to-end time of each run's successful measured runs, the
+relative change and a verdict. A change counts only when it is larger than
+<code>--min-change</code> (5%) and <code>--spread-factor</code> (2) times the larger relative
+spread, <code>(max - min) / median</code>, of the query's measured runs in the two
+runs: a query whose runs vary by 10% needs a change beyond 20%. A query
+measured once in either run has no spread, so only the minimum applies; the
+report counts such queries.</p>
+<table>
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>faster</code>, <code>SLOWER</code></td>
+<td>The median changed beyond the noise bound.</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>The change is within the noise bound.</td>
+</tr>
+<tr>
+<td><code>BROKEN</code></td>
+<td>The query failed or returned wrong results in the new run only.</td>
+</tr>
+<tr>
+<td><code>fixed</code>, <code>failing</code></td>
+<td>It failed in the base run only, or in both.</td>
+</tr>
+<tr>
+<td><code>missing</code></td>
+<td>Only one of the runs ran it.</td>
+</tr>
+</tbody>
+</table>
+<p>The sums of medians cover the queries that succeeded in both runs, and the
+report says how many those are. <code>--fail-on-regression</code> exits with an error
+when a query is <code>SLOWER</code> or <code>BROKEN</code>. The JSON output has the same
+comparison with every query's spreads.</p>
+<h3 id="regression-workflow">Regression workflow<a class="headerlink" href="#regression-workflow" title="Permanent link">&para;</a></h3>
+<p>Compare runs only when they used the same host, node count, settings,
+fixture and options; only the engine revision should differ.</p>
+<ol>
+<li><strong>While developing:</strong> scale factor 1 on one node, before and after the
+   change: <code>--modes single,auto,streaming --verify official --warmups 1
+   --iterations 5</code>, then <code>compare</code>.</li>
+<li><strong>Changes to scans, joins, aggregation, spill, exchanges or scheduling:</strong>
+   scale factor 10 on a local pool of two processes (<code>local_pool.py</code>), in
+   <code>single</code>, <code>streaming</code> and <code>scales</code> with <code>--verify answers:&lt;dir&gt;</code> and DuckDB's
+   SF10 answers, then <code>compare</code>.</li>
+<li><strong>Acceptance:</strong> scale factor 100, all 22 queries in every mode on one,
+   two and four nodes, verified against the SF100 answers: a cold run
+   (<code>--label cold --iterations 1</code>, on fresh servers with the fixture's files
+   out of the page cache), at least three warm runs (<code>--label warm
+   --iterations 3</code>), and a run of four concurrent streams (<code>--label streams4
+   --streams 4</code>). Then <code>compare</code> against the last accepted run of the same
+   setup. <code>compare</code> matches runs by label and mode, so give runs that should
+   be compared the same label, and runs that should not (cold and warm)
+   different ones.</li>
+</ol>
+<p>Investigate every <code>SLOWER</code> and <code>BROKEN</code> query, even when the sum of medians
+improved. A wide spread hides changes: when the bound is far above 5%,
+rerun with more iterations, check the host for other load
+(<code>query_resources.py</code> reports it per query run), and compare again before
+deciding.</p>
 <h2 id="calibrating-routing">Calibrating routing<a class="headerlink" href="#calibrating-routing" title="Permanent link">&para;</a></h2>
 <p><code>auto</code> compares each query's estimated time on a reference node with its
 thresholds (see <a href="../sql/#query-pools">Running SQL</a>). Every query's metadata
@@ -672,8 +625,8 @@ reports where that estimate goes, <code>execution.estimate.breakdown</code> (sec
 of scan, compute, serial work, spill, exchange, stages and output), next to
 the measured <code>stats.execution_ms</code>, so runs measure how far the reference
 is from the nodes that ran them:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>lance-context-tpch calibrate runs/sf100/samples.jsonl \
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    --profile profile.json --report calibration.json
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>lance-context-tpch calibrate runs/sf100/samples.jsonl \
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    --profile profile.json --report calibration.json
 </span></code></pre></div>
 <p><code>calibrate</code> takes the median measured execution time of every query in every
 run and mode (successful, verified, measured runs only) and fits one
@@ -724,6 +677,8 @@ it was not fitted to.</p>
       <a class="ld-toc__h2" href="#correctness">Correctness</a>
       <a class="ld-toc__h2" href="#queries">Queries</a>
       <a class="ld-toc__h2" href="#measuring">Measuring</a>
+      <a class="ld-toc__h2" href="#comparing-runs">Comparing runs</a>
+      <a class="ld-toc__h3" href="#regression-workflow">Regression workflow</a>
       <a class="ld-toc__h2" href="#calibrating-routing">Calibrating routing</a>
     </aside>
   </main>

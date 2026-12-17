@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/table/table_config/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../integrations/">Integrations</a>
@@ -630,8 +631,8 @@ full set of metadata maps.</p>
 </tr>
 <tr>
 <td><code>lance.compaction.index_remap_mode</code></td>
-<td><code>direct</code> or <code>merged</code></td>
-<td>How the old-to-new row-address mapping used to remap indices is built. Defaults to <code>direct</code>.</td>
+<td><code>direct</code> or <code>compact</code></td>
+<td>How the old-to-new row-address mapping used to remap indices during eager compaction is built. <code>compact</code> stores per-fragment rank data and computes mappings during lookup; <code>direct</code> materializes a mapping entry for each rewritten or deleted row. Defaults to <code>compact</code> when omitted; explicit <code>direct</code> remains supported.</td>
 </tr>
 <tr>
 <td><code>lance.compaction.batch_size</code></td>

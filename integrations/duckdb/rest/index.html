@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/integrations/duckdb/rest/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../../format/">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab active" href="../../">Integrations</a>
@@ -101,134 +102,6 @@
     <a href="../../huggingface/">Home</a>
       
     <a href="../../huggingface/examples/">Examples</a>
-  </div>
-        <div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Apache Spark</div>
-      
-    <a href="../../spark/">Welcome</a>
-      
-    <a href="../../spark/install/">Install</a>
-      
-    <a href="../../spark/config/">Config</a>
-      
-    <a href="../../spark/performance/">Performance</a>
-      
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>Operations</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DDL</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
-        
-    <a href="../../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
-        
-    <a href="../../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
-        
-    <a href="../../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
-        
-    <a href="../../spark/operations/ddl/create-table/">CREATE TABLE</a>
-        
-    <a href="../../spark/operations/ddl/show-tables/">SHOW TABLES</a>
-        
-    <a href="../../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
-        
-    <a href="../../spark/operations/ddl/alter-table/">ALTER TABLE</a>
-        
-    <a href="../../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
-        
-    <a href="../../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
-        
-    <a href="../../spark/operations/ddl/drop-table/">DROP TABLE</a>
-        
-    <a href="../../spark/operations/ddl/create-index/">CREATE INDEX</a>
-        
-    <a href="../../spark/operations/ddl/drop-index/">DROP INDEX</a>
-        
-    <a href="../../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
-        
-    <a href="../../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
-        
-    <a href="../../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
-        
-    <a href="../../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
-        
-    <a href="../../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
-        
-    <a href="../../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
-        
-    <a href="../../spark/operations/ddl/create-tag/">CREATE TAG</a>
-        
-    <a href="../../spark/operations/ddl/drop-tag/">DROP TAG</a>
-        
-    <a href="../../spark/operations/ddl/show-tags/">SHOW TAGS</a>
-        
-    <a href="../../spark/operations/ddl/optimize/">OPTIMIZE</a>
-        
-    <a href="../../spark/operations/ddl/vacuum/">VACUUM</a>
-      </div>
-    </details>
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DQL</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../spark/operations/dql/select/">SELECT</a>
-        
-    <a href="../../spark/operations/dql/fts/">Full-Text Search</a>
-        
-    <a href="../../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
-        
-    <a href="../../spark/operations/dql/search/">SEARCH</a>
-        
-    <a href="../../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
-      </div>
-    </details>
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DML</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../spark/operations/dml/insert-into/">INSERT INTO</a>
-        
-    <a href="../../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
-        
-    <a href="../../spark/operations/dml/update/">UPDATE SET</a>
-        
-    <a href="../../spark/operations/dml/delete/">DELETE FROM</a>
-        
-    <a href="../../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
-        
-    <a href="../../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
-      </div>
-    </details>
-      </div>
-    </details>
-      
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>Vendors</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../spark/vendors/databricks/">Databricks</a>
-      </div>
-    </details>
   </div>
         <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Ray</div>
@@ -392,6 +265,10 @@
     <a href="../../context/design/using-datagen-store/">Using the datagen store</a>
         
     <a href="../../context/design/sql-owner-recovery/">SQL query owner recovery</a>
+        
+    <a href="../../context/design/sql-stage-cache/">SQL stage cache</a>
+        
+    <a href="../../context/design/sql-result-spool/">SQL result spool</a>
       </div>
     </details>
   </div>
@@ -645,15 +522,15 @@ underlying object-store location directly. Unsupported predicates remain in
 DuckDB, and an <code>OFFSET</code> without a <code>LIMIT</code> is also evaluated by DuckDB.</p>
 <p>Results are matched by column name and decoded using the Arrow types in the
 response, including dictionary and large-offset encodings. Missing or duplicate
-columns and incompatible SQL types produce an error. Namespace searches also
+columns and incompatible SQL types produce an error. Delegated searches also
 preserve catalog types such as UUID. REST descriptions represent timestamps in
 microseconds without a timezone; response timestamps preserve their epoch value
 when converted to that type, and sub-microsecond values that cannot be represented
 exactly produce an error.</p>
 <p>If the namespace server does not implement <code>query_table</code>, disable the
-<code>lance_namespace_query_table</code> setting to scan by opening the underlying
-dataset directly (table locations are still resolved through the namespace,
-and reads then require direct storage access):</p>
+<code>lance_namespace_query_table</code> setting. Scans and unversioned
+<code>lance_vector_search</code> and <code>lance_fts</code> calls then open the dataset through the
+namespace and use its Arrow schema. This requires direct storage access.</p>
 <div class="language-sql highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">SET</span><span class="w"> </span><span class="n">lance_namespace_query_table</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
 </span></code></pre></div>
 <p>Direct storage access prefers non-empty <code>storage_options</code> returned by the

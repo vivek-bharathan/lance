@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/table/transaction/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../integrations/">Integrations</a>
@@ -672,8 +673,11 @@ Generally these conflicts are rebaseable or retryable.</p>
 <ul>
 <li>Merge (only if there are overlapping fragments)</li>
 <li>Rewrite (only if there are overlapping fragments)</li>
-<li>DataReplacement (only if there are overlapping fragments)</li>
+<li>DataReplacement (only if fragments overlap and <code>data_change</code> is either true or absent)</li>
 </ul>
+<p>A delete can rebase over an overlapping DataReplacement with <code>data_change</code> set to false. The replacement preserves the
+values used by the delete predicate and the physical row offsets used by the deletion vector. For each fragment the
+delete updates, the rebased transaction uses the current data files.</p>
 <p>These operations conflict with delete but can potentially be rebased. The deletion
 masks from the two operations will be merged. However, if both operations modified
 the same rows, then the conflict becomes a retryable conflict.</p>
@@ -799,28 +803,38 @@ entry in the manifest's index section.</p>
 </span><span id="__span-4-28"><a id="__codelineno-4-28" name="__codelineno-4-28" href="#__codelineno-4-28"></a><span class="cm">     * Empty if file sizes are not available (e.g. older writers).</span>
 </span><span id="__span-4-29"><a id="__codelineno-4-29" name="__codelineno-4-29" href="#__codelineno-4-29"></a><span class="cm">     */</span>
 </span><span id="__span-4-30"><a id="__codelineno-4-30" name="__codelineno-4-30" href="#__codelineno-4-30"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">IndexFile</span><span class="w"> </span><span class="na">new_index_files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
-</span><span id="__span-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a>
-</span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="w">  </span><span class="c1">// A group of rewrite files that are all part of the same rewrite.</span>
-</span><span id="__span-4-34"><a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="w">  </span><span class="kd">message</span><span class="w"> </span><span class="nc">RewriteGroup</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-35"><a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="w">    </span><span class="cm">/* The old fragment that is being replaced</span>
+</span><span id="__span-4-31"><a id="__codelineno-4-31" name="__codelineno-4-31" href="#__codelineno-4-31"></a><span class="w">    </span><span class="cm">/* The minor version of the new index segment's layout, to record as</span>
+</span><span id="__span-4-32"><a id="__codelineno-4-32" name="__codelineno-4-32" href="#__codelineno-4-32"></a><span class="cm">     * its IndexMetadata.minor_version. A writer that carries the old</span>
+</span><span id="__span-4-33"><a id="__codelineno-4-33" name="__codelineno-4-33" href="#__codelineno-4-33"></a><span class="cm">     * segment's contents over states the lower of the old segment's minor</span>
+</span><span id="__span-4-34"><a id="__codelineno-4-34" name="__codelineno-4-34" href="#__codelineno-4-34"></a><span class="cm">     * version and its own latest; one that rewrote them in its latest layout</span>
+</span><span id="__span-4-35"><a id="__codelineno-4-35" name="__codelineno-4-35" href="#__codelineno-4-35"></a><span class="cm">     * states that layout's.</span>
 </span><span id="__span-4-36"><a id="__codelineno-4-36" name="__codelineno-4-36" href="#__codelineno-4-36"></a><span class="cm">     *</span>
-</span><span id="__span-4-37"><a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="cm">     * This should have an existing fragment ID.</span>
-</span><span id="__span-4-38"><a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="cm">     */</span>
-</span><span id="__span-4-39"><a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">old_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-4-40"><a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="w">    </span><span class="cm">/* The new fragment</span>
-</span><span id="__span-4-41"><a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="cm">     *</span>
-</span><span id="__span-4-42"><a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a><span class="cm">     * The ID should have been reserved by an earlier</span>
-</span><span id="__span-4-43"><a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="cm">     * reserve operation</span>
-</span><span id="__span-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a><span class="cm">     */</span>
-</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">new_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-</span><span id="__span-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-4-47"><a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a>
-</span><span id="__span-4-48"><a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a><span class="w">  </span><span class="c1">// Groups of files that have been rewritten</span>
-</span><span id="__span-4-49"><a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">RewriteGroup</span><span class="w"> </span><span class="na">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
-</span><span id="__span-4-50"><a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a><span class="w">  </span><span class="c1">// Indices that have been rewritten</span>
-</span><span id="__span-4-51"><a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">RewrittenIndex</span><span class="w"> </span><span class="na">rewritten_indices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
-</span><span id="__span-4-52"><a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a><span class="p">}</span>
+</span><span id="__span-4-37"><a id="__codelineno-4-37" name="__codelineno-4-37" href="#__codelineno-4-37"></a><span class="cm">     * Absent when the writer did not state one: the new segment then</span>
+</span><span id="__span-4-38"><a id="__codelineno-4-38" name="__codelineno-4-38" href="#__codelineno-4-38"></a><span class="cm">     * records minor version 0. Not used when new_id equals old_id.</span>
+</span><span id="__span-4-39"><a id="__codelineno-4-39" name="__codelineno-4-39" href="#__codelineno-4-39"></a><span class="cm">     */</span>
+</span><span id="__span-4-40"><a id="__codelineno-4-40" name="__codelineno-4-40" href="#__codelineno-4-40"></a><span class="w">    </span><span class="k">optional</span><span class="w"> </span><span class="kt">uint32</span><span class="w"> </span><span class="na">new_minor_version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+</span><span id="__span-4-41"><a id="__codelineno-4-41" name="__codelineno-4-41" href="#__codelineno-4-41"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-4-42"><a id="__codelineno-4-42" name="__codelineno-4-42" href="#__codelineno-4-42"></a>
+</span><span id="__span-4-43"><a id="__codelineno-4-43" name="__codelineno-4-43" href="#__codelineno-4-43"></a><span class="w">  </span><span class="c1">// A group of rewrite files that are all part of the same rewrite.</span>
+</span><span id="__span-4-44"><a id="__codelineno-4-44" name="__codelineno-4-44" href="#__codelineno-4-44"></a><span class="w">  </span><span class="kd">message</span><span class="w"> </span><span class="nc">RewriteGroup</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-45"><a id="__codelineno-4-45" name="__codelineno-4-45" href="#__codelineno-4-45"></a><span class="w">    </span><span class="cm">/* The old fragment that is being replaced</span>
+</span><span id="__span-4-46"><a id="__codelineno-4-46" name="__codelineno-4-46" href="#__codelineno-4-46"></a><span class="cm">     *</span>
+</span><span id="__span-4-47"><a id="__codelineno-4-47" name="__codelineno-4-47" href="#__codelineno-4-47"></a><span class="cm">     * This should have an existing fragment ID.</span>
+</span><span id="__span-4-48"><a id="__codelineno-4-48" name="__codelineno-4-48" href="#__codelineno-4-48"></a><span class="cm">     */</span>
+</span><span id="__span-4-49"><a id="__codelineno-4-49" name="__codelineno-4-49" href="#__codelineno-4-49"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">old_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-4-50"><a id="__codelineno-4-50" name="__codelineno-4-50" href="#__codelineno-4-50"></a><span class="w">    </span><span class="cm">/* The new fragment</span>
+</span><span id="__span-4-51"><a id="__codelineno-4-51" name="__codelineno-4-51" href="#__codelineno-4-51"></a><span class="cm">     *</span>
+</span><span id="__span-4-52"><a id="__codelineno-4-52" name="__codelineno-4-52" href="#__codelineno-4-52"></a><span class="cm">     * The ID should have been reserved by an earlier</span>
+</span><span id="__span-4-53"><a id="__codelineno-4-53" name="__codelineno-4-53" href="#__codelineno-4-53"></a><span class="cm">     * reserve operation</span>
+</span><span id="__span-4-54"><a id="__codelineno-4-54" name="__codelineno-4-54" href="#__codelineno-4-54"></a><span class="cm">     */</span>
+</span><span id="__span-4-55"><a id="__codelineno-4-55" name="__codelineno-4-55" href="#__codelineno-4-55"></a><span class="w">    </span><span class="k">repeated</span><span class="w"> </span><span class="n">DataFragment</span><span class="w"> </span><span class="na">new_fragments</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+</span><span id="__span-4-56"><a id="__codelineno-4-56" name="__codelineno-4-56" href="#__codelineno-4-56"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-4-57"><a id="__codelineno-4-57" name="__codelineno-4-57" href="#__codelineno-4-57"></a>
+</span><span id="__span-4-58"><a id="__codelineno-4-58" name="__codelineno-4-58" href="#__codelineno-4-58"></a><span class="w">  </span><span class="c1">// Groups of files that have been rewritten</span>
+</span><span id="__span-4-59"><a id="__codelineno-4-59" name="__codelineno-4-59" href="#__codelineno-4-59"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">RewriteGroup</span><span class="w"> </span><span class="na">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+</span><span id="__span-4-60"><a id="__codelineno-4-60" name="__codelineno-4-60" href="#__codelineno-4-60"></a><span class="w">  </span><span class="c1">// Indices that have been rewritten</span>
+</span><span id="__span-4-61"><a id="__codelineno-4-61" name="__codelineno-4-61" href="#__codelineno-4-61"></a><span class="w">  </span><span class="k">repeated</span><span class="w"> </span><span class="n">RewrittenIndex</span><span class="w"> </span><span class="na">rewritten_indices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+</span><span id="__span-4-62"><a id="__codelineno-4-62" name="__codelineno-4-62" href="#__codelineno-4-62"></a><span class="p">}</span>
 </span></code></pre></div>
 
 </details>
@@ -957,8 +971,14 @@ currently exist (project is cheap and easy enough to retry).</p>
 other operation. Here are the operations that conflict with Restore:</p>
 <ul>
 <li>UpdateMemWalState</li>
-<li>UpdateConfig (only if it updates schema or field metadata, which a restore rewinds)</li>
+<li>UpdateConfig (only if it changes schema or field metadata, or changes table metadata
+  by setting <code>table_metadata_updates.replace</code> or providing an <code>update_entries</code> entry)</li>
 </ul>
+<p>A config-only UpdateConfig and an empty, non-replacing <code>table_metadata_updates</code> are
+compatible with Restore. Any other table metadata change is an incompatible conflict:
+it must not be rebased over Restore, because Restore rewinds <code>Manifest.table_metadata</code>
+and provider metadata keys are opaque to Lance and may refer to clustering definitions
+the restore discarded. The writer must recompute the update from the restored snapshot.</p>
 <h3 id="reservefragments">ReserveFragments<a class="headerlink" href="#reservefragments" title="Permanent link">&para;</a></h3>
 <p>Pre-allocates fragment IDs for use in future <code>Rewrite</code> operations.
 This allows rewrite operations to reference fragment IDs before the rewrite transaction is committed.</p>
@@ -1100,11 +1120,13 @@ are rebaseable conflicts with Update:</p>
 </details>
 
 <h4 id="updateconfig-compatibility">UpdateConfig Compatibility<a class="headerlink" href="#updateconfig-compatibility" title="Permanent link">&para;</a></h4>
-<p>An UpdateConfig operation only modifies table config and tends to be compatible with other operations. Here
+<p>An UpdateConfig operation does not change data and tends to be compatible with other operations. Here
 are the operations that conflict with UpdateConfig:</p>
 <ul>
 <li>Overwrite</li>
-<li>Restore (only if the UpdateConfig updates schema or field metadata)</li>
+<li>Restore (only if the UpdateConfig changes schema or field metadata, or changes table
+  metadata by setting <code>table_metadata_updates.replace</code> or providing an <code>update_entries</code>
+  entry)</li>
 <li>UpdateConfig (only if the two operations modify the same config)</li>
 </ul>
 <h3 id="datareplacement">DataReplacement<a class="headerlink" href="#datareplacement" title="Permanent link">&para;</a></h3>
@@ -1317,7 +1339,7 @@ manifest. The two levels support multi-statement transactions: each statement
 becomes one step, so the transaction history still shows what each statement
 did, while all of the steps' actions apply as one atomic change.</p>
 <p>Actions are deltas rather than post-images, and an action that allocates a new
-identifier (a field, fragment, or base id) names it with a local placeholder.
+identifier (a field, fragment, base, or clustering id) names it with a local placeholder.
 When building the manifest before commit, the local placeholders are translated
 into concrete identifiers. Both properties, true deltas and local placeholders,
 are what let a composite operation be replayed against a newer version, or onto
@@ -1325,11 +1347,15 @@ a different branch, without rewriting it.</p>
 <p>A committed identifier, by contrast, must have been allocated by the
 operation's read version: it is at or below the read version's high-water mark
 for that id space, either naming an existing object or, for a fragment, an id
-an earlier commit reserved. Apply rejects a committed fragment, field, or base
-id above the mark, since a concurrent commit may have minted it for an
-unrelated object in the meantime.</p>
+an earlier commit reserved. Apply rejects a committed fragment, field, base,
+or clustering id above the mark, since a concurrent commit may have minted it
+for an unrelated object in the meantime.</p>
 <p>The full action vocabulary and the reasoning behind its shape are defined in
 <code>protos/transaction/actions.proto</code>.</p>
+<p>Fragment and index-segment additions carrying object metadata use distinct
+action variants, so older transaction decoders reject them instead of skipping
+the metadata. <code>FLAG_OBJECT_METADATA</code> alone does not guard transaction replay:
+some writers support that manifest flag but not these action variants.</p>
 <p>Actions apply in order, with one exception: <code>ReserveFragmentIds</code> and
 <code>ReserveRowIds</code> are summed and taken after the operation's own mints, wherever
 they appear. A reservation creates nothing another action can reference, so

@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/integrations/context/guide/sql/">
+
 <link rel="icon" href="../../../../logo/logo.png">
 <link rel="stylesheet" href="../../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../../..">Home</a>
       <a class="ld-toptab" href="../../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../../../format/">Specification</a>
       <a class="ld-toptab" href="../../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab active" href="../../../">Integrations</a>
@@ -101,134 +102,6 @@
     <a href="../../../huggingface/">Home</a>
       
     <a href="../../../huggingface/examples/">Examples</a>
-  </div>
-        <div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Apache Spark</div>
-      
-    <a href="../../../spark/">Welcome</a>
-      
-    <a href="../../../spark/install/">Install</a>
-      
-    <a href="../../../spark/config/">Config</a>
-      
-    <a href="../../../spark/performance/">Performance</a>
-      
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>Operations</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DDL</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
-        
-    <a href="../../../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
-        
-    <a href="../../../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
-        
-    <a href="../../../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
-        
-    <a href="../../../spark/operations/ddl/create-table/">CREATE TABLE</a>
-        
-    <a href="../../../spark/operations/ddl/show-tables/">SHOW TABLES</a>
-        
-    <a href="../../../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
-        
-    <a href="../../../spark/operations/ddl/alter-table/">ALTER TABLE</a>
-        
-    <a href="../../../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
-        
-    <a href="../../../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
-        
-    <a href="../../../spark/operations/ddl/drop-table/">DROP TABLE</a>
-        
-    <a href="../../../spark/operations/ddl/create-index/">CREATE INDEX</a>
-        
-    <a href="../../../spark/operations/ddl/drop-index/">DROP INDEX</a>
-        
-    <a href="../../../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
-        
-    <a href="../../../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
-        
-    <a href="../../../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
-        
-    <a href="../../../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
-        
-    <a href="../../../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
-        
-    <a href="../../../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
-        
-    <a href="../../../spark/operations/ddl/create-tag/">CREATE TAG</a>
-        
-    <a href="../../../spark/operations/ddl/drop-tag/">DROP TAG</a>
-        
-    <a href="../../../spark/operations/ddl/show-tags/">SHOW TAGS</a>
-        
-    <a href="../../../spark/operations/ddl/optimize/">OPTIMIZE</a>
-        
-    <a href="../../../spark/operations/ddl/vacuum/">VACUUM</a>
-      </div>
-    </details>
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DQL</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../../spark/operations/dql/select/">SELECT</a>
-        
-    <a href="../../../spark/operations/dql/fts/">Full-Text Search</a>
-        
-    <a href="../../../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
-        
-    <a href="../../../spark/operations/dql/search/">SEARCH</a>
-        
-    <a href="../../../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
-      </div>
-    </details>
-        
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>DML</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../../spark/operations/dml/insert-into/">INSERT INTO</a>
-        
-    <a href="../../../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
-        
-    <a href="../../../spark/operations/dml/update/">UPDATE SET</a>
-        
-    <a href="../../../spark/operations/dml/delete/">DELETE FROM</a>
-        
-    <a href="../../../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
-        
-    <a href="../../../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
-      </div>
-    </details>
-      </div>
-    </details>
-      
-    <details class="ld-sidenav__sub">
-      <summary class="ld-sidenav__sub-toggle">
-        <span>Vendors</span>
-        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-      </summary>
-      <div class="ld-sidenav__sub-items">
-        
-    <a href="../../../spark/vendors/databricks/">Databricks</a>
-      </div>
-    </details>
   </div>
         <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Ray</div>
@@ -392,6 +265,10 @@
     <a href="../../design/using-datagen-store/">Using the datagen store</a>
         
     <a href="../../design/sql-owner-recovery/">SQL query owner recovery</a>
+        
+    <a href="../../design/sql-stage-cache/">SQL stage cache</a>
+        
+    <a href="../../design/sql-result-spool/">SQL result spool</a>
       </div>
     </details>
   </div>
@@ -528,17 +405,22 @@ scans rather than being loaded into memory first.</p>
 <tr>
 <td><code>SQL_MEMORY_LIMIT_BYTES</code></td>
 <td>25% of the effective memory limit</td>
-<td>Memory pool shared by all queries. Operators that can spill do so at the limit; others fail with <code>resources_exhausted</code>.</td>
+<td>Memory pool shared by all queries. Operators that can spill do so before they take its last eighth, which stays for those that cannot (see <strong>Memory</strong> below); others fail with <code>resources_exhausted</code> at the limit.</td>
 </tr>
 <tr>
 <td><code>SQL_QUERY_MEMORY_LIMIT_BYTES</code></td>
 <td><code>0</code> (the whole pool)</td>
-<td>Memory one query may hold in this node's DataFusion pool, shared by its coordinator and all worker tasks on the node; it spills, or fails with <code>resources_exhausted</code>, at this limit too.</td>
+<td>Memory one query may hold in this node's DataFusion pool, shared by its coordinator and all worker tasks on the node; within it, too, operators that can spill leave the last eighth to those that cannot, and the query fails with <code>resources_exhausted</code> at the limit.</td>
 </tr>
 <tr>
 <td><code>SQL_NATIVE_MEMORY_LIMIT_BYTES</code></td>
 <td>12.5% of the effective memory limit</td>
 <td>Separate admission for Lance read, decode and index allocations across this node's SQL queries and worker tasks; <code>0</code> selects the default. Required allocations fail with <code>resources_exhausted</code> when they do not fit.</td>
+</tr>
+<tr>
+<td><code>SQL_SCAN_IO_BUFFER_BYTES</code></td>
+<td>a share of the native budget, 8-512 MiB</td>
+<td>Bytes each Lance scan stream reads ahead of decoding. <code>0</code> uses <code>LANCE_DEFAULT_IO_BUFFER_SIZE</code> when set, otherwise gives each stream an equal share of half of <code>SQL_NATIVE_MEMORY_LIMIT_BYTES</code> for four concurrent scans of <code>SQL_TARGET_PARTITIONS</code> streams (see below).</td>
 </tr>
 <tr>
 <td><code>SQL_SPILL_DIR</code> / <code>SQL_SPILL_LIMIT_BYTES</code></td>
@@ -598,7 +480,22 @@ scans rather than being loaded into memory first.</p>
 <tr>
 <td><code>SQL_JSON_MAX_ROWS</code> / <code>SQL_JSON_MAX_BYTES</code></td>
 <td>100 000 / 64 MiB</td>
-<td>Bounds of JSON results.</td>
+<td>Bounds of JSON results, and of one page of a replayable result.</td>
+</tr>
+<tr>
+<td><code>SQL_RESULT_SPOOL_DIR</code></td>
+<td>unset</td>
+<td>Opt in to replayable results, kept in this local directory (see <a href="#replayable-results">Replayable results</a>).</td>
+</tr>
+<tr>
+<td><code>SQL_RESULT_SPOOL_BYTES</code> / <code>SQL_RESULT_SPOOL_QUERY_BYTES</code></td>
+<td>10 GiB / <code>0</code> (a quarter of it)</td>
+<td>Bytes this node's replayable results, and one of them, may hold on disk.</td>
+</tr>
+<tr>
+<td><code>SQL_RESULT_SPOOL_TTL_SECONDS</code> / <code>SQL_RESULT_SPOOL_MAX_RESULTS</code></td>
+<td>3600 / 1 024</td>
+<td>How long a committed replayable result stays readable (at most 30 days), and how many results a node keeps at once.</td>
 </tr>
 <tr>
 <td><code>SQL_HISTORY_DIR</code></td>
@@ -636,6 +533,16 @@ scans rather than being loaded into memory first.</p>
 <td>Choose hash join build sides from estimates of what every plan node produces (see <a href="#join-planning">Join planning</a>); <code>false</code> leaves DataFusion with the statistics of the Lance scans alone.</td>
 </tr>
 <tr>
+<td><code>SQL_JOIN_COLLECT_MAX_BYTES</code></td>
+<td><code>1048576</code></td>
+<td>A hash join whose build input is estimated below this many bytes collects it into one hash table, broadcast to every task of a distributed plan; larger joins partition both inputs by key (see <a href="#join-planning">Join planning</a>). <code>0</code> partitions every hash join that can be.</td>
+</tr>
+<tr>
+<td><code>SQL_JOIN_COLLECT_MAX_ROWS</code></td>
+<td><code>131072</code></td>
+<td>The same limit in estimated rows, for build inputs without a byte estimate.</td>
+</tr>
+<tr>
 <td><code>SQL_FILTER_SAMPLE_ROWS</code></td>
 <td><code>4096</code></td>
 <td>Rows a filtered scan of a large table reads from each sampled fragment to measure its filter (see <a href="#join-planning">Join planning</a>); <code>0</code> keeps the guesses.</td>
@@ -664,7 +571,44 @@ collecting it, so for a moment it holds about twice what it reserved, and Lance
 scans, caches and the allocator need room besides. That is why the default
 pool is a quarter of the memory limit. A hash join's build side cannot spill:
 a query whose build sides together exceed the pool fails with
-<code>resources_exhausted</code>, while aggregations and sorts spill to <code>SQL_SPILL_DIR</code>.</p>
+<code>resources_exhausted</code>, while aggregations and sorts spill to <code>SQL_SPILL_DIR</code>.
+Nested-loop joins (the plan for a join without an equality condition, such as
+<code>ON a.x &lt; b.y</code>) and cross joins hold their build side the same way. DataFusion
+54 can instead run a nested-loop join whose build side does not fit in chunks,
+reading its other side again for each chunk, but over several partitions that
+returns wrong rows for LEFT, LEFT SEMI, LEFT ANTI and LEFT MARK joins and takes
+memory beyond the query's limit, so the engine fails such a query with
+<code>resources_exhausted</code> instead.</p>
+<p>Operators that can spill (sorts, aggregations, repartitions), once they hold
+memory, spill before they take the last eighth of the pool, or of a query's
+<code>SQL_QUERY_MEMORY_LIMIT_BYTES</code>. That eighth stays for reservations that cannot
+spill: a sort's merge before it spills, hash join build sides, and the buffers
+of a distributed query's exchanges, of which each worker connection holds at
+most a sixteenth of the query's memory (<code>SQL_EXCHANGE_BUFFER_BYTES</code>). Without
+it, a sort could hold the whole limit just when an exchange buffer of the same
+query needs more, and the query would fail although the sort could have
+spilled. An operator that holds nothing still takes whatever fits, so it can
+always make progress. Reservations that cannot spill and need more than the
+eighth while spilling operators hold the rest still fail the query. With
+spilling disabled (<code>SQL_SPILL_LIMIT_BYTES</code> set to <code>0</code>), spilling operators fail
+instead of spilling, so they may use the whole limit.</p>
+<p>A sort can still fail with <code>resources_exhausted</code> instead of spilling. Before
+each spill, a sorting partition merges the runs it buffered, and that merge
+cannot spill: it holds a batch of every run along with that batch's sort keys.
+The runs give their memory back to the pool as the merge starts, and the merge
+reserves it again, along with 10 MiB the partition set aside for it. When the
+sort has several key columns, long strings among them, and little else in its
+rows, the keys take more memory in DataFusion's row format than the rows
+themselves, so the merge needs more than the runs held: with keys a fifth
+larger than the rows, a partition that buffered roughly 100 MiB before
+spilling fails even alone. Other spilling operators on the node, such as the
+query's other sorting partitions, can also take what a merge needs beyond the
+eighth they leave, or the 10 MiB a partition sets aside again after spilling.
+The pool's equal shares among spilling operators limit how much one partition
+takes. <code>SQL_QUERY_MEMORY_LIMIT_BYTES</code> defaults to <code>0</code>, the whole pool; set
+below the pool, it has no shares of its own, so within it one sorting
+partition can take all but the last eighth, which can be less than another's
+merge needs.</p>
 <p>On Linux, the effective limit is the smaller of physical memory and the
 process's cgroup memory limits. The engine resolves the process's cgroup
 from <code>/proc/self/cgroup</code> and its mounts, and includes enforced limits of
@@ -681,11 +625,43 @@ the limit; optional cache admission can be refused without failing a query.
 Cancellation or failure releases reservations when the last buffer owner is
 dropped. Cached backing remains charged while retained. The default is one
 eighth of effective memory, or 1 GiB if effective memory is unknown.</p>
+<p>Every read a scan issues is admitted first, so the read-ahead of the streams
+scanning at once must fit this budget. A stream reads ahead of decoding until
+its I/O buffer, <code>SQL_SCAN_IO_BUFFER_BYTES</code>, is full, which happens whenever its
+consumer falls behind, such as a repartition whose other output partitions are
+not read yet or an exchange whose readers are busy. Lance's own buffer for local
+files is 32 MiB per I/O thread (512 MiB at 16 threads), so sixteen stalled
+streams alone could hold 8 GiB. By default each stream gets an equal share of
+half the native budget, assuming four scans of <code>SQL_TARGET_PARTITIONS</code> streams
+each run at once, between 8 MiB and 512 MiB: 48 MiB for a 6 GiB budget and 16
+partitions. Lance's <code>LANCE_DEFAULT_IO_BUFFER_SIZE</code>, when set, replaces that
+default; <code>SQL_SCAN_IO_BUFFER_BYTES</code> replaces both. A larger buffer can help
+remote storage hide latency when the budget allows it.</p>
 <p>This budget is independent of the DataFusion pool and the per-query limit:
 DataFusion operators can also account for batches retaining native buffers.
 Neither budget is an RSS cap. Uninstrumented Lance allocations, cache metadata,
 network buffers, allocator overhead and other server work still need headroom.
 Size both pools and the cache limits for the node's complete workload.</p>
+<p><strong>Allocator.</strong> The server binary uses jemalloc as its global allocator for
+every route it serves (the default <code>jemalloc</code> feature of <code>lance-context-server</code>;
+not on MSVC targets). glibc's malloc keeps much of the memory that finished
+queries freed resident in its per-thread arenas. In a TPC-H SF100 profile on one
+16-CPU node with a 24 GiB pool and a 6 GiB native budget, four concurrent query
+streams peaked at 40 GiB of RSS with glibc and 29 GiB with jemalloc, and left
+22 GiB resident with glibc and 2.7 GiB with jemalloc. Query times were the same
+or lower, though one run per allocator cannot tell differences that small from
+noise.</p>
+<ul>
+<li>Build with <code>--no-default-features</code> to use the system allocator, for example
+  where <code>make</code> and a C compiler, which jemalloc's build needs, are missing.</li>
+<li>jemalloc reads its options from <code>_RJEM_MALLOC_CONF</code>. glibc's malloc settings
+  (<code>MALLOC_ARENA_MAX</code>, <code>GLIBC_TUNABLES</code>) and allocators or profilers loaded with
+  <code>LD_PRELOAD</code> no longer apply to the server's Rust allocations.</li>
+<li>jemalloc's page size is fixed when it is built. A server built where pages are
+  4 KiB stops at startup on a kernel with larger pages, such as aarch64 kernels
+  with 64 KiB pages. Build it on such a host, or set
+  <code>JEMALLOC_SYS_WITH_LG_PAGE=16</code> when building.</li>
+</ul>
 <p><strong>Local spill.</strong> All local queries and worker tasks share one
 <code>SQL_SPILL_LIMIT_BYTES</code> budget per process. Reported file growth remains charged
 even when it exceeds that budget and the query fails. Dropping the last handle
@@ -739,6 +715,15 @@ query is planned, never its result. At TPC-H scale factor 100, they let Q7,
 Q18 and Q21 run within the default memory pool on one node, where DataFusion
 alone built hash tables over hundreds of millions of lineitem rows and failed
 with <code>resources_exhausted</code>.</p>
+<p>A hash join whose build input is estimated below <code>SQL_JOIN_COLLECT_MAX_BYTES</code>
+(1 MiB, DataFusion's default) or, without a byte estimate, below
+<code>SQL_JOIN_COLLECT_MAX_ROWS</code> rows (131,072) collects that input into one hash
+table, which the node's partitions share and distributed plans broadcast to
+every task. Any other hash join partitions both inputs by key, and each
+partition (each task, in distributed plans) builds its table from its share.
+<code>0</code> partitions every hash join that can be partitioned. Staged execution can
+choose the build side of partitioned joins again from the committed sizes of
+their inputs (see <a href="#adaptive-join-selection">Adaptive join selection</a>).</p>
 <h3 id="runtime-filters">Runtime filters<a class="headerlink" href="#runtime-filters" title="Permanent link">&para;</a></h3>
 <p>Once a hash join has built its table, it knows which keys its other input
 can match: their bounds, and the keys themselves (a list when there are at
@@ -746,7 +731,13 @@ most 150, otherwise a lookup in the table). With <code>SQL_RUNTIME_FILTERS</code
 default) the join hands that filter to the Lance scans below its other
 input, which apply it before the rows go further: comparisons with constants
 and lists of keys join the scan's own Lance filter, so Lance decodes the
-scan's other columns only for the rows that pass. The rest (lookups in the
+scan's other columns only for the rows that pass. Bounds over floating-point
+keys are the exception: Lance's ZoneMap index orders NaN unlike DataFusion,
+which puts -NaN before and NaN after every other value, so it could skip
+rows they keep. They are evaluated on the scan's batches instead, and for
+the same reason a query's own ranges over floating-point columns (<code>&lt;</code>, <code>&lt;=</code>,
+<code>&gt;</code>, <code>&gt;=</code>, <code>BETWEEN</code>) run above the scan rather than in Lance. Equality and
+lists of floating-point keys still run in Lance. The rest (lookups in the
 join's table) is evaluated on each batch the scan returns, one filter at a
 time on the rows the ones before it kept, and only while it pays. A scan
 judges a filter on each 65,536 rows it evaluates: if the rows it removed
@@ -783,9 +774,20 @@ value under <code>EXPLAIN ANALYZE</code>, with <code>runtime_filtered_rows</code
 removed after Lance returned them, <code>runtime_filter_time</code>, the CPU time
 spent removing them, <code>runtime_filters_suspended</code>, the times scan partitions
 suspended a filter, and <code>runtime_filter_skipped_rows</code>, the scan's rows while
-one was, summed over the filters).
-Distributed queries do not use them yet: the tasks their workers run are
-encoded without them.</p>
+one was, summed over the filters).</p>
+<p>Distributed (<code>streaming</code> and <code>scales</code>) queries use them within each task. A
+task's plan travels to the worker that runs it without filters; when the
+member that planned the query has <code>SQL_RUNTIME_FILTERS</code> on (the setting
+travels with its tasks), the worker lets the task's joins and top-k sorts
+hand filters of their own to the scans of the same task. A filter thus only
+removes rows of the task attempt that built it, read at the versions its
+query bound, and a retried or recomputed task builds its filters again. A
+filter does not cross a network boundary or a stage's committed outputs: a
+join whose build input is broadcast to its tasks filters the scans of its
+other input in each task, but a join whose inputs are both shuffled filters
+no scan.
+<code>EXPLAIN ANALYZE</code> of a <code>streaming</code> query shows the workers' joins with their
+<code>input_rows</code> and <code>probe_hit_rate</code>, the rows that reached them.</p>
 <h2 id="query-pools">Query pools<a class="headerlink" href="#query-pools" title="Permanent link">&para;</a></h2>
 <p>Several servers that read the same storage (the same <code>--data-dir</code>, so the same
 stores and registries) can form a query pool. Members run the same build.
@@ -931,6 +933,26 @@ references immediately. Existing partition streams retain their own references.<
 <td>Compression of exchanged data: <code>lz4</code>, <code>zstd</code> or <code>none</code>.</td>
 </tr>
 <tr>
+<td><code>SQL_EXCHANGE_BUFFER_BYTES</code></td>
+<td>64 MiB</td>
+<td>Bytes the reader of a stage's tasks buffers per worker connection before it stops pulling from that worker; a soft limit, since one larger message is still admitted. A query's connections buffer at most a sixteenth of the memory the query may hold on the node (its <code>SQL_QUERY_MEMORY_LIMIT_BYTES</code>, or the pool), half the eighth that spilling operators leave (see <strong>Memory</strong>), and at least one byte.</td>
+</tr>
+<tr>
+<td><code>SQL_BROADCAST_JOINS</code></td>
+<td><code>true</code></td>
+<td>Send the build input of a collected hash join (see <code>SQL_JOIN_COLLECT_MAX_BYTES</code>) to every task of the stage that probes it; with <code>false</code>, that stage runs as one task that reads the whole build input.</td>
+</tr>
+<tr>
+<td><code>SQL_PARTIAL_REDUCE</code></td>
+<td><code>false</code></td>
+<td>Aggregate again above each hash repartition that feeds a network shuffle, so a grouping that reduces its input shuffles fewer rows, at the cost of a pass when it does not.</td>
+</tr>
+<tr>
+<td><code>SQL_SHUFFLE_BATCH_SIZE</code></td>
+<td><code>0</code></td>
+<td>Rows per batch that the worker stages of a streaming query produce, and so per shuffled message; <code>0</code> uses <code>SQL_BATCH_SIZE</code>.</td>
+</tr>
+<tr>
 <td><code>SQL_SINGLE_MAX_ESTIMATED_SECONDS</code></td>
 <td><code>600</code></td>
 <td><code>auto</code> runs a query on its owner alone when its estimated time on one reference node is below this.</td>
@@ -949,6 +971,21 @@ references immediately. Existing partition streams retain their own references.<
 <td><code>SQL_ROUTING_UNCERTAINTY</code></td>
 <td><code>expected</code></td>
 <td>Which end of an estimate's plausible range <code>auto</code> compares with the thresholds, the memory pool and the deadline: <code>expected</code>, <code>low</code> or <code>high</code>.</td>
+</tr>
+<tr>
+<td><code>SQL_RACE</code></td>
+<td><code>off</code></td>
+<td>Which <code>auto</code> queries also run in the other of <code>single</code> and <code>streaming</code> when their first mode has not finished after <code>SQL_RACE_DELAY_MS</code>: <code>off</code>, <code>uncertain</code> (queries whose plausible estimated range spans the single threshold) or <code>always</code>. See <a href="#racing">Racing</a>.</td>
+</tr>
+<tr>
+<td><code>SQL_RACE_DELAY_MS</code></td>
+<td><code>1000</code></td>
+<td>How long a racing query's first mode runs alone.</td>
+</tr>
+<tr>
+<td><code>SQL_RACE_BUFFER_BYTES</code></td>
+<td>64 MiB</td>
+<td>Result bytes each attempt of a racing query may hold before one attempt's rows are published.</td>
 </tr>
 <tr>
 <td><code>SQL_COST_PROFILE</code></td>
@@ -993,7 +1030,57 @@ references immediately. Existing partition streams retain their own references.<
 <tr>
 <td><code>SQL_SCALES_MAX_RUNNING_TASKS</code></td>
 <td><code>0</code></td>
-<td>Tasks of one staged query running at once; <code>0</code> means one per ready member.</td>
+<td>Tasks of one staged query running at once; <code>0</code> means one per ready member when the query starts, or one per member if none is ready then (as briefly after a membership change).</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_COALESCE_TARGET_BYTES</code></td>
+<td><code>0</code></td>
+<td>Adaptive coalescing (see <a href="#adaptive-coalescing">Adaptive coalescing</a>): a staged stage that reads shuffled outputs runs as fewer tasks than planned, each covering consecutive planned tasks that together read at most this many committed (encoded) bytes. <code>0</code> keeps the planned tasks.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_ADAPTIVE_JOINS</code></td>
+<td><code>false</code></td>
+<td>Adaptive join selection (see <a href="#adaptive-join-selection">Adaptive join selection</a>): each partitioned hash join of a staged query builds its table from whichever input committed fewer bytes.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_SKIP_EMPTY_STAGES</code></td>
+<td><code>false</code></td>
+<td>Empty-stage elimination (see <a href="#empty-stages">Empty stages</a>): a staged stage whose committed inputs prove it produces no rows runs no tasks.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_SKEW_THRESHOLD_BYTES</code></td>
+<td><code>0</code></td>
+<td>Skew splits (see <a href="#skew-splits">Skew splits</a>): a planned task of a staged join stage that reads more than this many committed (encoded) bytes from a splittable join input, and more than <code>SQL_SCALES_SKEW_FACTOR</code> times that input's median task, runs as several tasks, each reading a range of the input's producers. <code>0</code> never splits.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_SKEW_FACTOR</code></td>
+<td><code>5</code></td>
+<td>How many times its input's median task a skewed task reads, at least (see <code>SQL_SCALES_SKEW_THRESHOLD_BYTES</code>); 1 or more.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_REUSE_EXCHANGES</code></td>
+<td><code>false</code></td>
+<td>Exchange reuse (see <a href="#exchange-reuse">Exchange reuse</a>): a stage of a staged query that computes the same rows as another of its stages runs once, for the consumers of both.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_RANGE_WINDOW_TASKS</code></td>
+<td><code>0</code></td>
+<td>Range windows (see <a href="#range-windows">Range windows</a>): a window without <code>PARTITION BY</code> that a staged query computes in its last stage runs as this many tasks, each over one range of its sort key, when its functions and frames allow; at most 4096. The new stages write the window's rows twice more, charged to <code>SQL_SCALES_QUERY_OUTPUT_LIMIT_BYTES</code>; keep it modest. <code>0</code> or <code>1</code> computes such windows on the owner.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_STAGE_CACHE_BYTES</code></td>
+<td><code>0</code></td>
+<td>Stage cache (see <a href="#stage-cache">Stage cache</a>): committed bytes of stage outputs this node keeps for later staged queries it owns that run an equal stage; <code>0</code> disables it. Enabling it also reuses exchanges within queries.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_STAGE_CACHE_ENTRY_BYTES</code></td>
+<td><code>0</code></td>
+<td>The most committed bytes of one cached stage; <code>0</code> means a quarter of <code>SQL_SCALES_STAGE_CACHE_BYTES</code>. Larger stages run without the cache.</td>
+</tr>
+<tr>
+<td><code>SQL_SCALES_STAGE_CACHE_TTL_SECONDS</code></td>
+<td><code>3600</code></td>
+<td>Cached stages are not read once this old. Plus twice <code>SQL_MAX_TIMEOUT_MS</code>, it must be less than <code>SQL_SCALES_RETENTION_SECONDS</code>.</td>
 </tr>
 <tr>
 <td><code>SQL_SCALES_RETENTION_SECONDS</code></td>
@@ -1003,7 +1090,7 @@ references immediately. Existing partition streams retain their own references.<
 <tr>
 <td><code>SQL_SCALES_FAULTS</code></td>
 <td>unset</td>
-<td>Fault drills and tests only, in servers built with the <code>sql-fault-injection</code> cargo feature (never in production builds): faults staged execution injects on this node, <code>seed=&lt;n&gt;[,attempts=&lt;n&gt;][,delay_ms=&lt;n&gt;],&lt;point&gt;=&lt;rate&gt;,...</code> with the points <code>slow</code> (the attempt waits <code>delay_ms</code>), <code>before_task</code>, <code>while_writing</code>, <code>after_write</code>, <code>before_read</code>, <code>lose</code> (a committed data object is deleted), <code>lose_index</code> (a committed shuffle index is deleted) and <code>duplicate</code> (a second attempt races the first). Choices follow the seed, so members with the same setting make the same ones; only a task's first <code>attempts</code> (default 1) attempts fail.</td>
+<td>Fault drills and tests only, in servers built with the <code>sql-fault-injection</code> cargo feature (never in production builds): faults staged execution injects on this node, <code>seed=&lt;n&gt;[,attempts=&lt;n&gt;][,delay_ms=&lt;n&gt;],&lt;point&gt;=&lt;rate&gt;,...</code> with the points <code>slow</code> (the attempt waits <code>delay_ms</code>), <code>before_task</code>, <code>while_writing</code>, <code>after_write</code>, <code>before_read</code>, <code>lose</code> (a committed data object is deleted), <code>lose_index</code> (a committed shuffle index is deleted), <code>duplicate</code> (a second attempt races the first) and <code>adapt</code> (an adaptive stage decision, or the split points of a <a href="#range-windows">range window</a>, fails after it is made, so the stage runs as planned). Choices follow the seed, so members with the same setting make the same ones; only a task's first <code>attempts</code> (default 1) attempts fail.</td>
 </tr>
 </tbody>
 </table>
@@ -1018,7 +1105,10 @@ those intervals (seven seconds by default), using a monotonic clock. Expiry
 also applies when the local probe loop stops progressing. A member that
 does not answer, answers with an incompatible protocol, or refuses this
 node's secret is not ready, and new queries place no tasks on it until it
-answers again. A
+answers again. A staged task that finds no member ready waits for one, at
+most the heartbeat lifetime and with worker registration also a registry
+refresh and its request limit (7 or 14 seconds by default), never past the
+query's deadline, before it fails with <code>resources_exhausted</code>. A
 member that answers it is draining (see <a href="#draining">Draining</a>) gets no new
 reservations or unreserved tasks, and finishes accepted pipelines. <code>GET /api/v1/sql/pool</code> reports this
 node's state (<code>ready</code>, <code>unavailable</code>, <code>draining</code> or <code>stopped</code>), each member's state
@@ -1028,11 +1118,28 @@ calls, unused <code>reserved_tasks</code>, outstanding <code>reservations</code>
 <code>queued_task_slots</code> and cumulative <code>queue_wait_millis</code>, including current
 waiters). Successful member probes also report <code>instance_id</code>, <code>task_slots</code>
 and <code>available_slots</code>. Free slots are a heartbeat snapshot, not a reservation;
-<code>available_slots</code> is omitted after expiry.</p>
+<code>available_slots</code> is omitted after expiry. A member whose process restarted
+between two probes stays <code>ready</code> with its previous <code>instance_id</code> until this
+node probes it again, and the new process refuses work pinned to the previous
+one: to see that every node probed the new process, compare the <code>instance_id</code>
+each node reports for that member with the one the member reports in its own
+<code>this_node</code> entry.</p>
 <p>Before a streaming query registers any task, it reserves real worker slots
 for all stages of its live execution graph. Every worker must grant its
 share; a refusal releases the partial reservation set and fails the query
-explicitly without starting partial work. Each worker uses one bounded FIFO
+explicitly without starting partial work. A worker that reserved nothing
+because it is draining, stopping, restarted or unreachable, which this node's
+last probe may not show yet, is the exception, and so is a reservation that
+failed in this node's connection to the worker, as one sent on the
+connection to a process that has just stopped can: the owner releases the
+partial set, probes that member again, and places the whole graph again on
+the ready members, leaving out each worker that refused or whose
+reservation failed and each worker that did not answer the release of its
+share. A worker that granted slots before its connection failed, or that
+did not answer their release, may hold them until its lease expires. A
+restarted member takes part with its new process once that probe finds it
+ready. The query fails with the first refusal only when the remaining
+members cannot take the graph. Each worker uses one bounded FIFO
 for complete pipeline reservations and individual staged tasks whose inputs
 are already committed. A large head request accumulates free slots; later
 small requests cannot take them first. Waiting occurs before task registration.
@@ -1050,8 +1157,34 @@ without renewal, using a monotonic clock and an independent worker reaper;
 this bounds abandoned admission state after owner loss. Registered tasks
 keep their own slots until their coordinator streams end. Cancellation,
 completion and acquisition failure release unused reservations. A failed
-renewal fails a live streaming query explicitly. Draining rejects queued and
-new work while existing leases may still renew and register their tasks.
+renewal fails a live streaming query explicitly while a task placed on that
+worker has not registered there yet, since the worker would refuse it. Once
+the owner has seen every task of a worker's share registered, the lease
+holds no slot the query still needs. The worker's answer that the lease
+expired or was released, for example after the owner stalled for longer than
+the lease, is then logged as a warning and does not fail the query: it
+counts as contact with the worker, like a successful renewal, and renewals
+continue, so that a worker lost later is still detected. Any other failed
+renewal, such as a timeout or a lost connection, is logged and renewals
+continue at the usual interval; the query fails, with an error that names
+the worker, only when a renewal that started a whole lease after the last
+one the worker answered fails as well. A lost path between the owner and a
+worker therefore fails the query within the lease plus one renewal timeout,
+which is the pool's connect timeout but at least 2 seconds (2 seconds by
+default), or plus two renewal timeouts when a third of the lease is shorter
+than one. With the defaults, that is at most 17 seconds, before HTTP/2
+keep-alive closes the connection of the task registrations (after 20 to 30
+seconds). An owner stall shorter than the lease is tolerated, but a stall
+that delays a renewal's start past a lease after the last answer, which a
+stall longer than two thirds of the lease can, leaves the decision to that
+renewal alone: unless the worker answers it, the query fails. Like the task
+registrations, renewals and releases keep reaching a worker that drops out
+of this node's view of the pool membership while the query runs. A lost
+registration stream alone fails the query only once its output has ended,
+and the worker frees that task's slot at once, although the task may still
+stream to other workers. A worker that loses the tasks themselves fails the
+query through the streams that read them. Draining rejects queued and new
+work while existing leases may still renew and register their tasks.
 Cancellation and disconnection remove pending queue positions; pending
 reservation retries share one allocation and the number of duplicate RPC
 observers is also bounded. The worker wait limit applies independently of
@@ -1111,7 +1244,12 @@ Until registration is ready, <code>POST /api/v1/sql</code> returns <code>503 poo
 and SQL readiness returns <code>503</code> with <code>"state": "unavailable"</code>.</p>
 <p>Workers must also answer heartbeats with their registered UUID, compatible
 protocol and the same member-list fingerprint. A worker still learning a
-changed membership reports <code>synchronizing</code> and receives no new placements.
+changed membership reports <code>synchronizing</code> and receives no new placements:
+it would refuse to connect to a member it has not observed. A node that
+applies a changed membership discards every member's readiness, probes the
+members at once and, while one is still <code>synchronizing</code>, again after 200 ms,
+doubling the delay up to the probe interval. Staged tasks placed meanwhile
+wait for a ready member (see <a href="#query-pools">Query pools</a>).
 The fingerprint covers records, so unrelated etcd/catalog revisions do not
 invalidate readiness. Pool diagnostics include <code>registration.ready</code>,
 <code>revision</code>, <code>membership_id</code>, <code>max_members</code> and any error, plus each probed
@@ -1181,11 +1319,23 @@ are ready, and for metadata statements. A query whose scans do not all know
 their stored size and rows is not estimated: <code>auto</code> uses the fallback mode,
 <code>single</code>. An explicitly requested mode is never replaced; when the estimates
 expect it to run out of memory or spill space, or to pass its deadline, the
-decision carries warnings instead. <code>streaming</code> always distributes (on a node
-with a pool). The response's <code>execution</code> reports the decision: its reason,
+decision carries warnings instead. <code>streaming</code> always distributes on a node
+with a pool and at least two ready members. With fewer, an explicitly
+requested <code>streaming</code> or <code>scales</code> keeps its mode and runs as one task on its
+owner, and the decision (and <code>EXPLAIN</code>) warns that the mode needs at least two
+ready members. The response's <code>execution</code> reports the decision: its reason,
 the estimate with its range, breakdown and memory, every candidate with its
 estimate and feasibility, warnings and, for distributed modes, the stages and
 their task counts.</p>
+<p>Window aggregates with <code>FILTER</code>, such as
+<code>count(*) FILTER (WHERE v &gt; 5) OVER (PARTITION BY k)</code>, never run in
+distributed tasks: tasks run encoded plans, and DataFusion 54's plan encoding
+drops the <code>FILTER</code> clause of a window aggregate. <code>auto</code> runs a query with such
+a window on its owner alone, and <code>streaming</code> and <code>scales</code> refuse with
+<code>unsupported_mode</code> a query whose window aggregate with <code>FILTER</code> would run in a
+task. A window that runs above every stage, on the owner, keeps its <code>FILTER</code>,
+so such a query runs in either mode: a window over all rows of an aggregated
+subquery, for example.</p>
 <p><strong>Staged execution.</strong> <code>scales</code> plans a query exactly as <code>streaming</code> does (the
 same stages, tasks and scan assignments) but runs the stages one after
 another instead of all at once: every task of a stage writes its output to the
@@ -1400,6 +1550,308 @@ last stage verifies what it reads before it starts and can start again only
 before it returned rows; an output lost after that fails the query with
 <code>intermediate_missing</code>. Recomputations count against
 <code>SQL_SCALES_TASK_ATTEMPTS</code> like retries, and never extend the deadline.</p>
+<h4 id="adaptive-coalescing">Adaptive coalescing<a class="headerlink" href="#adaptive-coalescing" title="Permanent link">&para;</a></h4>
+<p>With <code>SQL_SCALES_COALESCE_TARGET_BYTES</code> set, the owner decides, just before a
+stage first runs and from the committed outputs of the stages it reads,
+whether it runs as fewer tasks than planned. A stage qualifies when it reads
+only shuffled outputs (and broadcasts), at least one shuffle, and nothing in
+it depends on which or how many tasks run: stages that scan tables (their
+scans are split by task), stages that read an input coalesced by task, and
+stages with task-isolated unions keep their planned tasks. For a qualifying
+stage, the owner sums the committed encoded bytes each planned task would read
+from its shuffles and groups consecutive planned tasks until the next one
+would take the group over the target (a planned task that alone reads more
+runs on its own; empty inputs collapse into one task). Each task then reads,
+for each of its partitions, that partition of every planned task in its
+group, from every shuffle it reads, so rows with equal keys still meet in one
+task partition and joins and aggregates keep their meaning. The decision is
+made once: retries and recomputation of the stage after lost outputs run the
+same groups, so its manifests and lineage stay consistent. Consumers that
+read a coalesced stage through a coalescing exchange (the owner's last stage,
+typically) keep the planned partition layout and read the missing tasks'
+partitions as empty.</p>
+<p>Every decision is reported: the query's <code>stats.adaptive</code> lists, for each
+stage planned as several tasks, the decision (<code>coalesced</code>,
+<code>inputs_at_target</code>, <code>splits_sources</code>, <code>task_dependent</code> or
+<code>no_shuffle_input</code>, with skew splits enabled <code>split_skewed</code> or
+<code>not_skewed</code>, and <code>decision_failed</code> for a stage whose decision
+<a href="#failed-decisions">failed</a>), its planned and executed tasks and, for a stage that
+qualified, the committed bytes its shuffle reads select in total and for its
+largest task. A coalesced stage's <code>stats.stages</code> entry carries
+<code>planned_tasks</code> next to the <code>tasks</code> it ran as, and the <code>ScalesExec</code> line of
+<code>EXPLAIN ANALYZE</code> shows both. Staged readers carry their groups (and the
+producer ranges of <a href="#skew-splits">skew splits</a>) in plan format 4 (<code>codec/4</code>
+in the worker version, whether or not adaptive execution is enabled), so
+members of earlier versions and this one refuse each other's tasks instead
+of reading the wrong partitions.</p>
+<h4 id="empty-stages">Empty stages<a class="headerlink" href="#empty-stages" title="Permanent link">&para;</a></h4>
+<p>With <code>SQL_SCALES_SKIP_EMPTY_STAGES=true</code>, a stage whose committed inputs prove
+that it produces no rows runs no tasks: the owner commits it as a stage of
+no tasks, which every consumer reads as empty. The proof is conservative. It
+starts from the rows each input stage committed and follows only operators
+that never produce a row from no rows: projections, filters, sorts, limits,
+repartitions, windows, grouped aggregates, unions whose every input is empty,
+and joins whose needed inputs are empty (an inner or semi join with either
+input empty, an outer or anti join with its preserved input empty, a full
+join with both empty). Global aggregates, which return a row for no input
+(<code>count(*)</code> is 0), the grouping sets of <code>CUBE</code>, <code>ROLLUP</code> and <code>GROUPING SETS</code>,
+scans and every other operator count as producing rows, so such stages run.
+An eliminated stage is reported in <code>stats.adaptive</code> with the decision
+<code>empty_inputs</code> and <code>tasks</code> 0, and its <code>stats.stages</code> entry shows <code>tasks</code> 0
+next to its <code>planned_tasks</code>. Its inputs' outputs stay committed for lineage;
+nothing reads them, so losing them later recomputes nothing.</p>
+<h4 id="skew-splits">Skew splits<a class="headerlink" href="#skew-splits" title="Permanent link">&para;</a></h4>
+<p>With <code>SQL_SCALES_SKEW_THRESHOLD_BYTES</code> set, the same decision point splits
+skewed tasks of a stage that joins shuffled inputs with a partitioned hash
+join. A planned task is skewed on an input of the join when it reads more
+than the threshold in committed encoded bytes from it and more than
+<code>SQL_SCALES_SKEW_FACTOR</code> (5) times the input's median planned task (the
+lower median). It then runs as several tasks, its parts: each part reads a
+consecutive range of that input's producer tasks, about the largest of the
+median, the threshold and the coalescing target in bytes, and the planned
+task's whole share of every other input; a task that reads no more than
+that stays whole. Every row of the split input meets the rows it
+could match in exactly one part, so the parts together return what the
+planned task would; the price is that every part reads the other input
+again. A task skewed on two inputs splits the one it reads more from, and
+one whose skewed input came from a single producer task cannot divide it.</p>
+<p>Only an input whose rows the join returns or matches one at a time splits:
+the left input of inner, left outer, left semi, left anti and left mark
+joins, and the right input of inner, right outer, right semi, right anti and
+right mark joins. Full outer joins, the null-aware anti joins of <code>NOT IN</code>,
+collect-left joins and an input the stage reads twice never split. The split
+input must reach the join from its shuffle through projections, filters,
+batch coalescing and repartitions alone, and between the join and its output
+the stage may only do the same or aggregate partially (a later stage
+finishes the aggregate). Since a split stage runs as more tasks than
+planned, only a stage its consumer reads through a shuffle splits; one read
+through a coalescing exchange (the owner's last stage) keeps its tasks.</p>
+<p>Coalescing never groups a split task with others, so one stage can group
+some planned tasks and split others. Its decision is <code>coalesced</code> when it
+grouped tasks, <code>split_skewed</code> when it only split them, and <code>not_skewed</code> when
+coalescing is off and no task was skewed. Its <code>stats.adaptive</code> entry lists
+each split in <code>splits</code>: the planned task, the input stage (<code>input_stage</code>)
+whose producers its parts divide, the number of <code>parts</code>, and the committed
+bytes the planned task reads from that input (<code>input_bytes</code>) next to the
+input's median (<code>median_bytes</code>) and the most one part reads from it
+(<code>max_part_bytes</code>); <code>EXPLAIN ANALYZE</code> shows them as
+<code>split task &lt;task&gt;=[stage &lt;input&gt;, parts=&lt;n&gt;, ...]</code> within the stage's
+decision. Like coalescing groups, the split is decided once and kept for
+retries and recomputation of the stage.</p>
+<h4 id="failed-decisions">Failed decisions<a class="headerlink" href="#failed-decisions" title="Permanent link">&para;</a></h4>
+<p>A stage's decision applies whole or not at all. When making it fails because
+what it needs could not be read or charged to the query's memory
+(<code>intermediate_unavailable</code> or <code>resources_exhausted</code>), the stage runs as
+planned: its planned tasks, no splits and its planned joins. Its
+<code>stats.adaptive</code> entry (any stage's, like <code>empty_inputs</code>) and <code>EXPLAIN
+ANALYZE</code> report <code>decision_failed</code>, none of its joins is listed in
+<code>stats.adaptive_joins</code>, and the server logs the cause as a warning. The
+planned run is kept for retries and recomputation of the stage, like any
+decision. Other errors fail the query. Fault drills inject such failures with
+the <code>adapt</code> point of <code>SQL_SCALES_FAULTS</code>.</p>
+<h4 id="adaptive-join-selection">Adaptive join selection<a class="headerlink" href="#adaptive-join-selection" title="Permanent link">&para;</a></h4>
+<p>With <code>SQL_SCALES_ADAPTIVE_JOINS=true</code>, the same decision point also selects
+which input of each partitioned hash join builds its in-memory table. The
+distributed planner chose the build (left) input from estimates; before the
+join's stage first runs, the owner compares the encoded bytes its two inputs
+committed and, when the planned build input committed more, swaps the join's
+inputs, so the smaller one is held in memory. A swap mirrors the join type
+(a left outer join becomes a right outer join of the swapped inputs, a left
+semi join a right semi join) and keeps the keys, the join filter, NULL
+equality and the output columns, which a projection restores to the planned
+order. Both inputs stay partitioned as they were, so each task partition
+still joins matching hash buckets, and the swapped plan is kept for retries
+and recomputation of the stage like coalescing groups are.</p>
+<p>Only inputs whose committed size is the size of what the join reads qualify:
+an input that reads one shuffled stage through projections or batch
+coalescing. A join whose other input scans a table, reads a broadcast, or
+filters, aggregates or joins rows first keeps its plan (<code>unknown_sizes</code>), as
+does a join that cannot be mirrored (<code>unswappable</code>): the null-aware anti
+joins of <code>NOT IN</code> and joins whose output order the plan relies on.
+Collect-left joins, which build from a broadcast, are not candidates.</p>
+<p>Every partitioned hash join of a staged query is reported in
+<code>stats.adaptive_joins</code>: its stage, its position among the stage's
+partitioned hash joins (inputs before the joins that read them), its planned
+join type, the decision (<code>swapped</code>, <code>build_smaller</code>, <code>unknown_sizes</code> or
+<code>unswappable</code>) and the committed bytes of its planned build and probe inputs
+when known. The <code>ScalesExec</code> line of <code>EXPLAIN ANALYZE</code> lists them as
+<code>adaptive join stage &lt;stage&gt;#&lt;join&gt;=[...]</code>. The swap changes only which
+input a task holds in memory; the plan format and worker protocol are those
+of adaptive coalescing.</p>
+<h4 id="exchange-reuse">Exchange reuse<a class="headerlink" href="#exchange-reuse" title="Permanent link">&para;</a></h4>
+<p>The distributed planner plans a stage for every exchange, so a subquery or
+common table expression that a query reads twice (the <code>revenue</code> view of TPC-H
+Q15, or the same join in a query and its <code>HAVING</code> subquery) runs as two
+stages that compute the same rows. With <code>SQL_SCALES_REUSE_EXCHANGES=true</code>, a
+staged query runs such stages once: when it is planned, its stages are
+compared bottom-up, and a stage whose exchange, planned tasks and plan equal
+those of a stage compared before it is replaced by that stage. Its consumers
+read that stage's committed outputs, and it runs no tasks; so does every
+stage below it that only it read. Two plans are equal when they encode to the
+same task plan, which names each table with the version the query bound, the
+projections, filters and expressions, the stages below (after they were
+compared the same way) and the partitioning of the stage's output. A
+partial match counts too: when only a lower stage of two subqueries is
+equal, both read one run of it.</p>
+<p>Only reproducible stages are reused (see the recovery contract above): a
+stage with volatile functions, limits, windows or order-dependent aggregates
+in it or below it may write other rows each time it runs, so both copies run.
+When the outputs of a reused stage are lost, the first consumer to find out
+recomputes them; a task of another consumer that read the lost generation
+runs again on the next one, and tasks that already finished keep what they
+read, because the recomputed tasks write the same rows.</p>
+<p>Every replaced stage is reported: the query's <code>stats.reused_stages</code> lists
+each planned stage that ran no tasks with the stage it <code>reuses</code>, and the
+<code>ScalesExec</code> line of <code>EXPLAIN</code> and <code>EXPLAIN ANALYZE</code> shows it as
+<code>reused stage &lt;stage&gt;=[stage &lt;reused&gt;]</code>. <code>EXPLAIN</code>'s distributed plan
+draws the reused stage under each of its consumers, and the <code>routing</code> row
+lists only the stages that run. Streaming (<code>streaming</code>) queries do not
+reuse exchanges: their stages hand rows to their consumers as they go,
+without committing them.</p>
+<h4 id="stage-cache">Stage cache<a class="headerlink" href="#stage-cache" title="Permanent link">&para;</a></h4>
+<p>With <code>SQL_SCALES_STAGE_CACHE_BYTES</code> above 0, a node keeps the committed
+outputs of reproducible stages of the staged queries it owns, and a later
+query it owns that runs an equal stage commits that stage from the cache
+instead of running its tasks. Stages are keyed as exchange reuse compares
+them (so enabling the cache reuses exchanges too): by their task plan, which
+names every table with the version the query bound, and by the keys of the
+stages below. Each key also holds the query's scope: its session options,
+the functions it can call, the staged execution settings and whom it acts
+for. The HTTP API takes the last from a digest of the request's
+<code>Authorization</code> header (requests without one share an anonymous scope), so
+requests with other credentials, as an authenticating proxy forwards them,
+never read each other's stages. A query that reads a newer table version
+runs new stages; nothing has to be invalidated when tables change.</p>
+<p>Only stages exchange reuse may reuse are cached, and only when they run as
+planned: a stage adaptive execution changed (coalesced, split, with swapped
+joins or skipped as empty) runs without the cache, while the stages it reads
+can still come from it. Before a stage first runs, its owner looks it up:</p>
+<ul>
+<li>a published entry younger than <code>SQL_SCALES_STAGE_CACHE_TTL_SECONDS</code> is
+  read: the stage commits from it and runs no task;</li>
+<li>an entry another query is building is waited for, then read (or, when
+  that query failed before the stage committed, built anew);</li>
+<li>otherwise the query builds the entry: the stage's tasks write into the
+  entry's own directory, charged to the query's output budget, and the entry
+  is published when the stage commits, if it fits. Publishing evicts the
+  least recently used entries no query reads; a stage larger than
+  <code>SQL_SCALES_STAGE_CACHE_ENTRY_BYTES</code>, or one that still does not fit, is
+  not cached, and its outputs go with the query. At most 1,024 entries are
+  built or published at once; past that, stages run without the cache.</li>
+</ul>
+<p>Every query that reads or builds an entry holds it until its results are
+read, and an entry in use is never removed: eviction, expiry and clearing
+only stop later queries from reading it. A query that finds objects of an
+entry lost stops the entry from being read again and recomputes the lost
+tasks into its own outputs, from the table versions it bound (the versions
+the entry was built from), as it repairs any committed stage; when those
+versions are gone the query fails. Entry directories are named like query
+directories and carry the owner's retention: the owner's cleaner keeps them
+while they are cached. A stopping node removes them itself when it can;
+after a restart (the cache starts empty) every member's cleaner removes what
+is left after the retention.</p>
+<p>The query's <code>stats.cached_stages</code> lists how the cache served each stage it
+may keep: <code>hit</code>, <code>built</code>, <code>not_cached</code> (it did not fit), <code>adapted</code> or
+<code>uncached</code> (the cache was full of builds), and whether the query <code>waited</code>
+for another query's build. The <code>ScalesExec</code> line of <code>EXPLAIN ANALYZE</code> shows
+them as <code>cached stage &lt;stage&gt;=[&lt;outcome&gt;]</code>. <code>GET /api/v1/sql/cache</code> reports
+the node's cache: its bounds, entries, bytes, entries removed once no query
+reads them, and its hits, builds, waits, evictions, expiries and
+invalidations (<code>GET /api/v1/sql/pool</code> includes the same as <code>stage_cache</code>).
+<code>DELETE /api/v1/sql/cache</code> stops every published entry from being read and
+returns how many were <code>cleared</code>. See the
+<a href="../../design/sql-stage-cache/">design</a> for the key, lease and lifetime
+rules.</p>
+<h4 id="range-windows">Range windows<a class="headerlink" href="#range-windows" title="Permanent link">&para;</a></h4>
+<p>DataFusion computes a window without <code>PARTITION BY</code> over all its rows in one
+partition, so a staged query computes it in its last stage, on the owner,
+over the merged output of the sorted stage below. With
+<code>SQL_SCALES_RANGE_WINDOW_TASKS</code> at 2 or more, such a window runs as that many
+tasks instead, each over one range of its sort key. A new stage routes the
+sorted stage's rows (which it no longer sorts) to the ranges by the <code>ORDER
+BY</code> prefix that all the window's functions share; another runs one task per
+range, which sorts its range and computes the window over it; the owner
+reads the ranges in order and adds what the earlier ranges contribute: their
+rows to <code>row_number</code> and <code>rank</code>, their last value to <code>dense_rank</code>, <code>count</code>
+and <code>sum</code>, and the lesser or greater of the two for <code>min</code> and <code>max</code>. Rows
+with equal keys always share a range, so the results are the one-task
+window's, peers included: exactly so for <code>rank</code>, <code>dense_rank</code> and <code>RANGE</code> or
+<code>GROUPS</code> frames. Rows tied on every <code>ORDER BY</code> key may be numbered in
+another order by <code>row_number</code> and <code>ROWS</code> frames, an order SQL leaves open in
+one task too.</p>
+<p>The split points between the ranges are chosen once, before the routing
+stage first runs, from a sample of the rows the sorted stage committed (at
+most 64 frames, about 128 keys per range), and kept for retries and
+recomputation. Committed outputs that cannot be read (lost ones, before they
+are recomputed) are left out of the sample, which only makes the ranges less
+even. Repeated keys give fewer split points, and some ranges stay empty. The
+owner holds the first batch of every range that has rows before it returns
+the first row, so that a range that cannot start fails while the query can
+still start its last stage again. Under a memory limit it reads those
+batches two ranges at a time, in order (with none, it starts every range at
+once, and <code>SQL_SCALES_MAX_FETCHES</code> bounds how many read at a time), and the
+window stage returns its rows in batches of the
+session's batch size however many rows tie. Only as many ranges receive rows
+as the owner can start in half the query's memory limit, at least one, and
+the others stay empty too: the owner holds each first batch twice (as read,
+and until it returns it), and reading a batch reserves up to about eleven
+times its size, plus the codec's workspace (64 KiB, or 16 MiB with <code>zstd</code>
+compression). A batch's size is estimated from the window stage's columns:
+the sampled rows' size, each window column's by its type (a <code>min</code> or <code>max</code>
+of strings or bytes as long as the longest value of its argument sampled),
+and each column's fixed cost in a batch. Even one range can be too much: the
+owner reads the window stage's batches, which carry the window's columns,
+where the planned window reads the sorted stage's; but it reads one at a
+time, where the planned window merges every partition of the sorted stage at
+once and pays each first read's fixed cost (the codec's workspace) for each.
+So before the query runs, under a memory limit, the owner estimates both
+with every column as narrow as its type allows (a boolean or a validity
+bitmap as a bit a row, validity only for columns that may be NULL, strings
+and bytes as their offsets): starting one range whose first batch is full,
+and starting to merge a full first batch of every partition of the sorted
+stage. When one range does not fit in half the limit and the planned window
+needs less, the window runs as planned; otherwise it runs over ranges, and
+the decision gives one range every row when that is all the owner can start.
+That check cannot see how wide strings and bytes are, so wide ones can still
+leave one range more than the owner can start; the decision counts routed
+strings and bytes at their average width sampled (a range of wider rows
+takes more than its charge) and dictionaries not at all. When none of the
+sample can be read, or it cannot be charged to the query's memory, every row
+goes to the first range: the result is the same, computed by one task, the
+decision is reported as failed and the server logs a warning. Adaptive
+coalescing can run the window stage as fewer tasks, each over consecutive
+ranges. Neither new stage is reproducible, so neither is reused or cached.</p>
+<p>Range windows help when the sort key has many distinct values. All the rows
+of a key share a range, so a key with few distinct values, or a value
+repeated in many rows, leaves few ranges with rows, and their few tasks
+sort what the sorted stage's tasks sorted before; after a failed decision,
+one task sorts every row. The routing and window stages also write the
+window's rows twice more than the planned query, all charged to
+<code>SQL_SCALES_QUERY_OUTPUT_LIMIT_BYTES</code>, and each window task writes all the
+rows of its range (all of a repeated key's) against
+<code>SQL_SCALES_TASK_OUTPUT_LIMIT_BYTES</code>. The window stage runs a task per
+configured range even when fewer ranges receive rows, unless adaptive
+coalescing merges them, and the owner opens every range: keep the setting
+modest, such as one to a few ranges per pool member.</p>
+<p>A window qualifies when its functions are <code>row_number</code>, <code>rank</code>,
+<code>dense_rank</code>, and <code>count</code>, <code>sum</code> of integers or decimals, <code>min</code> and <code>max</code>
+over a frame from <code>UNBOUNDED PRECEDING</code> to <code>CURRENT ROW</code> (in <code>ROWS</code>, <code>RANGE</code>
+or <code>GROUPS</code>) without <code>DISTINCT</code>, <code>IGNORE NULLS</code> or <code>FILTER</code>; it has no
+<code>PARTITION BY</code> and sort keys the Arrow row format can compare (not
+dictionaries); its input is exactly the merge of a sorted stage of two or
+more tasks; and nothing between it and the query's result stops reading
+early (<code>LIMIT</code>, top-k sorts). Other windows run as planned. <code>EXPLAIN</code> shows
+the new stages with <code>RangeRouteExec</code>, <code>CompactBatchesExec</code> and
+<code>RangeConcatExec</code> (split points are chosen when the query runs), and
+<code>stats.range_stages</code> and the <code>ScalesExec</code> line of <code>EXPLAIN ANALYZE</code> (<code>range
+stage &lt;stage&gt;=[ranges=&lt;n&gt;, split_points=&lt;n&gt;, sampled_rows=&lt;n&gt;[, failed]]</code>)
+report each decision. A window kept as planned for the owner's memory has no
+such stage: <code>stats.kept_range_windows</code> lists it, with both estimates, and
+the <code>ScalesExec</code> line of <code>EXPLAIN</code> shows it as <code>kept window over stage
+&lt;stage&gt;=[one_range_exceeds_memory, ranges=&lt;n&gt;, one_range_bytes=&lt;n&gt;,
+planned_head_bytes=&lt;n&gt;, memory_share_bytes=&lt;n&gt;]</code>. Streaming queries compute
+such windows on one task, as planned.</p>
+<h4 id="intermediate-outputs">Intermediate outputs<a class="headerlink" href="#intermediate-outputs" title="Permanent link">&para;</a></h4>
 <p>Recovery consumes stage listings incrementally and retains presence and size
 information only for physical objects named by the selected committed
 manifest. Shared data/index files are tracked once, and abandoned attempts do
@@ -1463,7 +1915,8 @@ fragments each task scans (for <code>scales</code>, under a <code>ScalesExec</co
 intermediate storage). <code>EXPLAIN ANALYZE</code> runs the statement in the chosen
 mode; when it streams, its plan includes the metrics of every stage, when it
 is staged, its <code>ScalesExec</code> line reports the attempts, retries,
-recomputations and every stage's tasks, rows and bytes written, followed by the owner's stage reading
+recomputations, every stage's tasks (and planned tasks when adaptive
+execution changed them), rows and bytes written and every adaptive decision, followed by the owner's stage reading
 the committed outputs with its metrics; its output ends with the <code>routing</code>
 row.</p>
 <p><strong>Failures.</strong> A streaming query whose member fails or becomes unreachable
@@ -1473,6 +1926,132 @@ results and cancel requests sent to a member that does not own the query are
 forwarded once to the owner, which answers (the response carries
 <code>x-lance-query-owner</code>); when the owner cannot be reached they fail with
 <code>owner_unreachable</code>, and when it restarted, with <code>owner_lost</code>.</p>
+<h3 id="racing">Racing<a class="headerlink" href="#racing" title="Permanent link">&para;</a></h3>
+<p>An uncertain estimate can put a query in the slower mode. With <code>SQL_RACE</code>
+on, an <code>auto</code> query that could run in both <code>single</code> and <code>streaming</code> (and,
+with <code>uncertain</code>, whose plausible range spans <code>SQL_SINGLE_MAX_ESTIMATED_SECONDS</code>)
+starts in the mode <code>auto</code> chose, the primary. If the primary has not
+finished after <code>SQL_RACE_DELAY_MS</code>, the other mode, the alternative, starts
+too, but only if the node can plan and admit it at once. The alternative is
+planned while the primary runs: the primary never waits for it, and an
+alternative that cannot be planned never fails the query, though planning it
+shares the query runtime (<code>SQL_THREADS</code>) with the primary's work. It takes a
+planning slot only if one is free, and its plan must be ready within the
+delay or a second, whichever is longer. It never waits for a running slot
+or memory, never runs ahead of a query waiting in its admission class, and
+waits for its workers' reservations no longer than the delay or a second.
+Otherwise the primary runs alone. Requested modes, <code>EXPLAIN</code>,
+<code>EXPLAIN ANALYZE</code>, metadata statements and <code>scales</code> never race. Nor does a
+query whose streaming plan is not distributed (no stage of it runs as
+tasks): it would run on the owner alone in both modes. A query in
+<code>streaming</code> first is known not to be distributed when it is submitted, and
+does not race; a query in <code>single</code> first learns it only once its
+alternative is planned, which then does not start, so it reports a race its
+primary won alone, without <code>alternative_started_ms</code>. Nor does a query whose
+two modes' estimates of the state that cannot spill (per member) need more
+together than its own memory limit (<code>SQL_QUERY_MEMORY_LIMIT_BYTES</code>), which
+both attempts share. Whether a query races does not depend on the size of
+its result; the race buffer bounds what an attempt holds.</p>
+<p>Both attempts read the same table versions with the same parameters,
+session settings (the query's clock included) and deadline, and share the
+query's memory limit, but each runs a plan of its own: the alternative's
+is planned again from the query, since operators keep the state of an
+execution. An alternative that cannot be planned (no planning slot is free,
+or planning fails or takes too long), whose streaming plan is not
+distributed, or whose result schema is not the query's does not start.
+Neither attempt publishes a row while the other may still win: each holds
+its batches in a buffer charged to the query's memory, up to
+<code>SQL_RACE_BUFFER_BYTES</code>. The first attempt to finish wins; its rows are
+published, and the other attempt is cancelled and dropped at that moment,
+which stops its scans, tasks and exchanges (or its planning) and returns
+its memory, worker reservations and slot. An attempt whose buffer reaches
+<code>SQL_RACE_BUFFER_BYTES</code>, or whose rows the memory pool refuses (the query's
+limit or the node's), wins at that moment and publishes the rest of its rows
+as they come, so a large result never waits for the race, and a reader never
+sees rows from two attempts. Until the race is decided, an attempt that
+fails leaves the other to run alone, which then wins; once it is decided,
+the winner's failure fails the query. A primary that fails before the
+alternative starts fails the query, as without racing. Cancellation and the
+deadline stop both attempts. Racing delays the first rows of a query until
+the race is decided.</p>
+<p>The query's status reports the race in <code>race</code>, and so does the final record
+of its <a href="#results">NDJSON results</a>. Every query submitted to race reports
+one, whether or not its alternative starts: count the queries whose
+alternative started by <code>alternative_started_ms</code>, not by <code>race</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>primary</code>, <code>alternative</code></td>
+<td>The modes, in the order they start. The query's <code>execution</code> (mode, distribution, admission) describes the primary, whichever attempt wins.</td>
+</tr>
+<tr>
+<td><code>delay_ms</code></td>
+<td>The delay before the alternative starts.</td>
+</tr>
+<tr>
+<td><code>state</code></td>
+<td><code>waiting</code> (the primary runs alone while the alternative is planned, or until the delay passes), <code>racing</code>, <code>decided</code> (one attempt's rows are published), or <code>ended</code> (the query ended before an attempt won).</td>
+</tr>
+<tr>
+<td><code>alternative_started_ms</code></td>
+<td>When the alternative started, after the primary. Absent until it starts, and for good when it does not.</td>
+</tr>
+<tr>
+<td><code>winner</code></td>
+<td>The attempt whose rows the query returns. <code>stats</code>, the history's final profile and the query metrics describe that attempt, except two statistics of the whole query: <code>stats.peak_memory_bytes</code>, the most both attempts and their race buffers held at once, and <code>stats.planning_ms</code>, the planning before the primary started, which does not include the alternative's.</td>
+</tr>
+<tr>
+<td><code>events</code></td>
+<td>What happened, in order: the alternative starting, with how long planning it took (<code>streaming started; it was planned in 35 ms</code>), or why it did not (it could not be planned or admitted at once, or its streaming plan is not distributed), an attempt that failed, and how the race was decided (an attempt finished first, filled the race buffer first, or was refused memory for its buffered rows, with the error that names the limit).</td>
+</tr>
+</tbody>
+</table>
+<p>The routing reason says when a query may race, and why an eligible query
+does not. Racing is off by default: it spends a second attempt's CPU,
+memory and workers for a shorter tail. Its other costs and limits:</p>
+<ul>
+<li>A racing query plans its alternative while its primary runs, on the same
+  query runtime, whether or not the alternative starts later. The planning
+  stops once the plan is ready or its time is up, or when the race ends,
+  however it ends: the primary finishing, filling its buffer, refused memory
+  or failing, cancellation or the deadline. So the query is planned twice (a
+  scan's sampled filter selectivity included), the second time next to its
+  primary's work, and a query in <code>single</code> first holds its rows until its
+  streaming plan turns out to be distributed or not.</li>
+<li>Both attempts share the query's memory limit: together they can pass it
+  where either alone would not, and the attempt that then fails leaves the
+  query to the other. Only the queries whose estimates already say so are
+  kept from racing; estimates can fall short. The check uses the end of the
+  estimated range that routing uses (<code>SQL_ROUTING_UNCERTAINTY</code>, the expected
+  estimate by default): a query whose high estimates together pass the limit
+  still races, and one whose primary alone is estimated to pass it does not,
+  though its alternative alone might have fit.</li>
+<li>While both attempts run, the query holds two admission slots: the node's
+  running queries and its admission gauges count it twice. The alternative
+  takes its slot and its memory budget when the delay passes, even if its
+  plan is not ready yet: with <code>SQL_RACE_DELAY_MS</code> under 1000 it can hold
+  them, with nothing running in them, until its plan is ready, at most a
+  second after the primary started.</li>
+<li>Both attempts are polled by the query's one task, so the work an attempt
+  does there (the operators of a <code>single</code> plan that do not run on tasks of
+  their own, the coordinating stage of a <code>streaming</code> plan) delays the
+  other's. The primary's batches are taken before the alternative is
+  admitted, so a primary batch that is ready when the delay passes is held,
+  and can decide the race, first.</li>
+<li>An alternative still waiting for a worker's answer to its reservation
+  when the race is decided abandons the call; slots that worker grants
+  anyway stay reserved until their lease expires (15 seconds).</li>
+<li>The query's <code>execution</code> and its history's mode and initial plan describe
+  the primary even when the alternative won; <code>stats</code> (but for
+  <code>peak_memory_bytes</code> and <code>planning_ms</code>), the history's final profile and
+  the query metrics describe the winner, which <code>race.winner</code> names.</li>
+</ul>
 <h2 id="tables">Tables<a class="headerlink" href="#tables" title="Permanent link">&para;</a></h2>
 <p>Each store registry is a SQL schema, and each registered store is a table:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>lance.&lt;kind&gt;.&lt;store name&gt;      kind: rollout | generic | datagen
@@ -1523,11 +2102,11 @@ its version 54 returns such an <code>array_agg</code> or <code>string_agg</code>
 </tr>
 <tr>
 <td><code>GET /api/v1/queries/{id}/results</code></td>
-<td>The results, once: JSON by default, NDJSON with <code>?format=ndjson</code>.</td>
+<td>The results, once: JSON by default, NDJSON with <code>?format=ndjson</code>. A <a href="#replayable-results">replayable result</a> is read as often as asked, from any row.</td>
 </tr>
 <tr>
 <td><code>DELETE /api/v1/queries/{id}</code></td>
-<td>Cancel: stop execution and discard undelivered results.</td>
+<td>Cancel: stop execution and discard undelivered results. Deletes a committed replayable result.</td>
 </tr>
 <tr>
 <td><code>GET /api/v1/sql/ready</code></td>
@@ -1536,6 +2115,14 @@ its version 54 returns such an <code>array_agg</code> or <code>string_agg</code>
 <tr>
 <td><code>GET /api/v1/sql/pool</code></td>
 <td>This node's state and the state of every query pool member (see <a href="#query-pools">Query pools</a>).</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/sql/cache</code></td>
+<td>This node's stage cache: bounds, entries, bytes and counters (see <a href="#stage-cache">Stage cache</a>); <code>400</code> with <code>unsupported_mode</code> when the node has none.</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/sql/cache</code></td>
+<td>Stop every entry of this node's stage cache from being read; each goes once no query reads it. Returns <code>{"cleared": &lt;entries&gt;}</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1569,8 +2156,12 @@ its version 54 returns such an <code>array_agg</code> or <code>string_agg</code>
 <td><code>json</code> (default) or <code>ndjson</code>: the results format when the results request does not choose.</td>
 </tr>
 <tr>
+<td><code>replayable</code></td>
+<td><code>true</code> keeps the complete result on the node's disk, readable again from any row until it expires (see <a href="#replayable-results">Replayable results</a>). Needs <code>SQL_RESULT_SPOOL_DIR</code>; default <code>false</code>.</td>
+</tr>
+<tr>
 <td><code>execution</code></td>
-<td><code>auto</code> (default), <code>single</code>, <code>streaming</code> or <code>scales</code>. <code>single</code> runs on the receiving node; <code>streaming</code> runs across the ready members of the node's <a href="#query-pools">query pool</a>; <code>scales</code> runs across them in stages committed to intermediate storage, retrying failed tasks (<a href="#query-pools">staged execution</a>); <code>auto</code> chooses one of them (<a href="#query-pools">routing</a>). A mode the node cannot run (<code>streaming</code> without a pool, <code>scales</code> without intermediate storage, either for metadata statements) fails with <code>unsupported_mode</code>; it is never replaced by another mode.</td>
+<td><code>auto</code> (default), <code>single</code>, <code>streaming</code> or <code>scales</code>. <code>single</code> runs on the receiving node; <code>streaming</code> runs across the ready members of the node's <a href="#query-pools">query pool</a>; <code>scales</code> runs across them in stages committed to intermediate storage, retrying failed tasks (<a href="#query-pools">staged execution</a>); <code>auto</code> chooses one of them (<a href="#query-pools">routing</a>). A mode the node cannot run (<code>streaming</code> without a pool, <code>scales</code> without intermediate storage, either for metadata statements or for a query whose window aggregate with <code>FILTER</code> would run in a distributed task, see <a href="#routing">Routing</a>) fails with <code>unsupported_mode</code>; it is never replaced by another mode.</td>
 </tr>
 <tr>
 <td><code>timeout_ms</code></td>
@@ -1620,10 +2211,12 @@ plan's stages, for example <code>"distribution": {"distributed": true,
 "ready_workers": 2, "stages": [{"stage": 1, "tasks": 2}, {"stage": 2,
 "tasks": 2}]}</code>.</p>
 <p><code>state</code> is <code>queued</code>, <code>running</code>, <code>succeeded</code>, <code>failed</code>, <code>cancelled</code> or
-<code>expired</code>; <code>results</code> is <code>pending</code>, <code>reading</code>, <code>streaming</code>, <code>delivered</code> or
-<code>discarded</code>. <code>stats</code> reports planning, queueing, time to first batch and
-execution time in milliseconds, the rows produced and delivered, and where
-the query ran:</p>
+<code>expired</code>; <code>results</code> is <code>pending</code>, <code>reading</code>, <code>streaming</code>, <code>delivered</code>,
+<code>spooled</code> (a committed replayable result) or <code>discarded</code>. A replayable query
+also reports <code>replay</code> (see <a href="#replayable-results">Replayable results</a>), and a
+racing query <code>race</code> (see <a href="#racing">Racing</a>). <code>stats</code> reports planning,
+queueing, time to first batch and execution time in milliseconds, the rows
+produced and delivered, and where the query ran:</p>
 <table>
 <thead>
 <tr>
@@ -1645,6 +2238,10 @@ the query ran:</p>
 <td>Staged task attempts that failed and ran again; <code>0</code> for other modes.</td>
 </tr>
 <tr>
+<td><code>placement_waits</code></td>
+<td>Staged task placements that found no pool member ready, as briefly after the membership changed, and waited for one; <code>0</code> for other modes.</td>
+</tr>
+<tr>
 <td><code>recomputed_tasks</code></td>
 <td>Staged tasks that ran again because committed intermediate outputs were lost: the tasks that wrote them, and consumer tasks whose inputs changed; <code>0</code> for other modes.</td>
 </tr>
@@ -1658,7 +2255,31 @@ the query ran:</p>
 </tr>
 <tr>
 <td><code>stages</code></td>
-<td>For a completed distributed query (for a staged query that did not complete, the stages it committed), per stage: <code>stage</code>, <code>tasks</code>, the rows its tasks produced (<code>output_rows</code>, and <code>min_task_rows</code>/<code>max_task_rows</code> over its tasks, which show skew) and its <code>shuffle_bytes</code>.</td>
+<td>For a completed distributed query (for a staged query that did not complete, the stages it committed), per stage: <code>stage</code>, <code>tasks</code> (and <code>planned_tasks</code> when adaptive staged execution ran it as other tasks: fewer when it coalesced them, more when it split skewed ones), the rows its tasks produced (<code>output_rows</code>, and <code>min_task_rows</code>/<code>max_task_rows</code> over its tasks, which show skew), its <code>shuffle_bytes</code>, and the time its tasks took. <code>task_compute_ms</code> is DataFusion's operator time (<code>elapsed_compute</code>) of its tasks in whole milliseconds, with <code>min_task_compute_ms</code>/<code>max_task_compute_ms</code> for the tasks with the least and the most; operator times can overlap, so this is neither CPU nor wall time, and it is absent when no task reported it. For a staged query, <code>min_task_ms</code>/<code>max_task_ms</code> are the wall times of the shortest and the longest task, from the start of the attempt the stage committed to the owner receiving its output (absent for a stage read from the stage cache).</td>
+</tr>
+<tr>
+<td><code>adaptive</code></td>
+<td>For a staged query with adaptive coalescing or empty-stage elimination enabled, per stage planned as several tasks and per stage run as no tasks: <code>stage</code>, <code>decision</code>, <code>planned_tasks</code>, <code>tasks</code> and, for stages that qualified, <code>input_bytes</code> and <code>max_task_input_bytes</code> (see <a href="#adaptive-coalescing">Adaptive coalescing</a>). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>adaptive_joins</code></td>
+<td>For a staged query with adaptive join selection enabled, per partitioned hash join: <code>stage</code>, <code>join</code>, <code>join_type</code>, <code>decision</code> and, when known, <code>build_bytes</code> and <code>probe_bytes</code> (see <a href="#adaptive-join-selection">Adaptive join selection</a>). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>reused_stages</code></td>
+<td>For a staged query with exchange reuse enabled, each planned stage that ran no tasks because it computes the same rows as another stage: <code>stage</code> and the stage it <code>reuses</code>. Absent when none.</td>
+</tr>
+<tr>
+<td><code>cached_stages</code></td>
+<td>For a staged query on a node with a stage cache, each stage the cache may keep: <code>stage</code>, how the cache served it (<code>outcome</code>: <code>hit</code>, <code>built</code>, <code>not_cached</code>, <code>adapted</code> or <code>uncached</code>) and whether the query <code>waited</code> for another query's build (see <a href="#stage-cache">Stage cache</a>). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>range_stages</code></td>
+<td>For a staged query with range windows enabled, each stage that routes the rows of a window to ranges: <code>stage</code>, <code>ranges</code>, the <code>split_points</code> chosen, <code>sampled_rows</code> and whether choosing them <code>failed</code> (see <a href="#range-windows">Range windows</a>). Absent otherwise.</td>
+</tr>
+<tr>
+<td><code>kept_range_windows</code></td>
+<td>For a staged query with range windows enabled, each window that could run over ranges but ran as planned, because under its memory limit the owner could not start one range in half the limit and the planned window needs less to start: the sorted <code>stage</code> it reads, the <code>ranges</code> it would have run over, and the estimates <code>one_range_bytes</code> and <code>planned_head_bytes</code>, with <code>memory_share_bytes</code>, half the limit (see <a href="#range-windows">Range windows</a>). Absent when none.</td>
 </tr>
 </tbody>
 </table>
@@ -1667,7 +2288,8 @@ tasks round-robin over the ready members, starting one member further for each
 stage. Staged tasks are placed round-robin over the ready members, the owner
 included, and a retried task avoids the members it failed on.</p>
 <h3 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h3>
-<p>Results are delivered once. A second results request gets <code>409
+<p>Results are delivered once, unless the query is
+<a href="#replayable-results">replayable</a>. A second results request gets <code>409
 results_consumed</code>; the query is never re-executed. Rows are arrays in schema
 order.</p>
 <p><strong>JSON</strong> (default) returns the complete result in one document:</p>
@@ -1695,6 +2317,15 @@ failure. Only a <code>complete</code> record means the result is complete: an HT
 response that ends without one (for example because the connection broke) is
 not a successful result. Rows arrive in the order of the query's final plan, so
 <code>ORDER BY</code> order is preserved.</p>
+<p>The final record of a query submitted to race also carries <code>race</code>, the
+object its status reports (see <a href="#racing">Racing</a>), whether or not its
+alternative started, so a reader knows which attempt's rows it read without
+asking for the status:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>{"type":"complete","query_id":"...","row_count":500,"stats":{...},"race":{"primary":"streaming","alternative":"single","delay_ms":1000,"state":"decided","alternative_started_ms":1000,"winner":"single","events":["single started; it was planned in 35 ms","single finished first"]}}
+</span></code></pre></div>
+<p>An <code>error</code> record carries the race as it was when the record was written,
+which may not show yet that the query's end stopped the attempts. The final
+records of other queries have no <code>race</code>.</p>
 <p>NDJSON encodes records incrementally, with a soft byte target as well as a
 row target. A single row may exceed that target if it fits the memory budget.
 The server retains the memory charge until the last body-buffer reference is
@@ -1703,6 +2334,78 @@ their release, honoring cancellation and the original deadline. A row that
 cannot fit reports an error terminal. These reservations cover encoded row
 buffers; schema/status envelopes, encoder metadata, HTTP transport allocations
 and total process RSS need separate accounting.</p>
+<h3 id="replayable-results">Replayable results<a class="headerlink" href="#replayable-results" title="Permanent link">&para;</a></h3>
+<p>A query submitted with <code>"replayable": true</code> writes its result to this node's
+result spool (<code>SQL_RESULT_SPOOL_DIR</code>) instead of holding it for one reader.
+Any number of requests can then read it, from any row, until it expires,
+which suits clients that page through a large result, resume a read that
+broke, or read the same result twice:</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET .../results?offset=N</code></td>
+<td>The JSON document of rows <code>N</code> onwards (all of them when <code>offset</code> is absent), within the JSON bounds, with <code>"offset": N</code>.</td>
+</tr>
+<tr>
+<td><code>GET .../results?offset=N&amp;limit=L</code></td>
+<td>One page of at most <code>L</code> rows (<code>1 ≤ L ≤ SQL_JSON_MAX_ROWS</code>), with <code>"offset"</code> and, while rows remain, <code>"next_offset"</code>, where the next page starts.</td>
+</tr>
+<tr>
+<td><code>GET .../results?format=ndjson&amp;offset=N</code></td>
+<td>An NDJSON stream from row <code>N</code>; its <code>schema</code> record has <code>"offset": N</code>, and <code>row_count</code> in the final record counts the rows of this read.</td>
+</tr>
+<tr>
+<td><code>DELETE /api/v1/queries/{id}</code></td>
+<td>Before the query ends, cancels it; once its result is committed, deletes the result. The query keeps its success.</td>
+</tr>
+</tbody>
+</table>
+<p>Readers do not wait for the query to finish: a read started while the query
+runs follows the result as it is written, and ends with the query's outcome.
+A result is complete only when its read ends with <code>complete</code> (NDJSON) or a
+JSON document without <code>next_offset</code>. An offset past the end of a committed
+result is <code>400 invalid_request</code>; an offset at its end reads no rows. <code>offset</code>
+and <code>limit</code> on a query that is not replayable are <code>400 invalid_request</code>, as
+is <code>limit</code> with NDJSON. Rows come in the order of the query's final plan, so a
+query that needs a stable order across reads and pages must say <code>ORDER BY</code>.</p>
+<p>The query's status reports the spool as <code>replay</code>:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">"results"</span><span class="p">:</span><span class="w"> </span><span class="s2">"spooled"</span><span class="p">,</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nt">"replay"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"committed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"rows"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000000</span><span class="p">,</span><span class="w"> </span><span class="nt">"bytes"</span><span class="p">:</span><span class="w"> </span><span class="mi">48318102</span><span class="p">,</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">           </span><span class="nt">"expires_at"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-09T09:00:00.000Z"</span><span class="p">}</span>
+</span></code></pre></div>
+<p><code>state</code> is <code>writing</code> (the query runs; reads follow it), <code>committed</code> (complete
+and readable until <code>expires_at</code>), <code>failed</code> (the query did not succeed; neither
+does any read, and <code>error</code> says why), or <code>discarded</code> (it expired, was deleted,
+or its node is stopping, with the reason in <code>error</code>). A result is committed
+only after its data and a manifest that describes it are synced to disk and
+the query's success is recorded, so a result that reads as committed is
+complete.</p>
+<p>Bounds: each batch is charged to <code>SQL_RESULT_SPOOL_BYTES</code> and the query's
+<code>SQL_RESULT_SPOOL_QUERY_BYTES</code> before it is written, and a batch that does not
+fit fails the query with <code>resources_exhausted</code>; nothing is truncated. A node
+keeps at most <code>SQL_RESULT_SPOOL_MAX_RESULTS</code> results, written or committed;
+past that, replayable submissions get <code>503 overloaded</code>. A committed result
+holds no open-query slot (<code>SQL_MAX_OPEN_QUERIES</code>) and is not subject to
+<code>SQL_RESULT_IDLE_TIMEOUT_MS</code>. It stays readable for
+<code>SQL_RESULT_SPOOL_TTL_SECONDS</code> from when its status first reads <code>committed</code>;
+a read under way when it expires or is deleted ends with <code>410 query_expired</code>
+(in NDJSON, an <code>error</code> record, also when the read was waiting on a slow
+client), and its files go once the last read stopped. Later requests get
+<code>410 query_expired</code>, or <code>503 shutting_down</code> once the node stopped. <code>GET
+/api/v1/sql/pool</code> reports the node's spool as <code>result_spool</code>: its bounds, the
+results it holds and their bytes.</p>
+<p>The spool is local to the node that owns the query, like the query itself:
+pool members forward result requests to the owner, and when the owner process
+restarts its replayable results go with it (<code>owner_lost</code>; a new process
+removes what earlier processes of its node left in the directory). See the
+<a href="../../design/sql-result-spool/">design</a> for the files, the commit and the
+lifetime rules.</p>
 <h3 id="value-encodings">Value encodings<a class="headerlink" href="#value-encodings" title="Permanent link">&para;</a></h3>
 <p>Values are encoded so that clients recover them exactly, including clients
 whose numbers are doubles. Each schema field reports its <code>encoding</code>:</p>
@@ -1858,7 +2561,7 @@ under <code>children</code>.</p>
 <tr>
 <td><code>query_expired</code></td>
 <td>410</td>
-<td>The results were not fetched in time.</td>
+<td>The results were not fetched in time, or a replayable result expired or was deleted.</td>
 </tr>
 <tr>
 <td><code>owner_lost</code></td>
@@ -1931,7 +2634,9 @@ cancelled, passes its deadline, or its results go unread for
 so an unread query holds no more than a few batches. Cancelling, a client that
 disconnects from an NDJSON stream, and node shutdown all stop the query's scans
 and release its resources. Finished queries keep their final status for an
-hour (up to 10 000 queries) so clients can still read it.</p>
+hour (up to 10 000 queries) so clients can still read it. A replayable query's
+committed result outlives the query until it expires or is deleted (see
+<a href="#replayable-results">Replayable results</a>).</p>
 <h3 id="durable-history">Durable history<a class="headerlink" href="#durable-history" title="Permanent link">&para;</a></h3>
 <p>Set <code>SQL_HISTORY_DIR</code> to retain diagnostics across owner-process restarts in
 all three modes. Each node uses <code>node-&lt;SQL_NODE_ID&gt;</code> below this directory and
@@ -1999,6 +2704,15 @@ inferred from other counters. <code>stats.bytes</code> is produced Arrow memory,
 traffic; staged exchange bytes are stored intermediate bytes. Cancellation
 seals the available observations immediately, so metrics arriving later are
 not included. Existing stage summaries include task row-count imbalance.
+Staged input operator profiles also include <code>committed_input_rows</code>: rows
+declared by the selected committed generation for that task and local partition.
+Like the existing <code>objects_read</code> and <code>bytes_read</code> counters, it describes the
+selection when a read starts; failure or early cancellation may consume less.
+The selected encoded data bytes exclude shared indexes and do not estimate
+decoded Arrow or join-state memory. The task-specific committed-input API uses
+the execution mapping for shuffle, broadcast and unequal coalesces, including
+empty padding. Generic DataFusion statistics remain unknown without a bound
+task identity, and known counts do not bypass required-file reads or recovery.
 AQE decisions can be added as versioned events when AQE is implemented;
 history alone does not implement adaptive execution.</p>
 <p>Default redaction omits SQL text, parameter/result values, arbitrary error
@@ -2029,8 +2743,11 @@ Inactive records are pruned on admission, reads, and finalization by age,
 count and bytes. Only this store's validated record/temporary names are
 managed. Corrupt records and unsupported format versions fail explicitly;
 they are not silently treated as missing queries.</p>
-<p>With history enabled, successful JSON or NDJSON completion waits for a
-durable snapshot, within the query deadline and a five-second I/O wait bound.
+<p>With history enabled, submitting a query also waits for its first durable
+record (a synced catalog update and a synced record), and successful JSON or
+NDJSON completion waits for a durable snapshot; each wait is within the query
+deadline and a five-second I/O wait bound. The first record's wait is part of
+the submit request: the query's <code>queued_ms</code> starts after it.
 Recording failure prevents a successful result completion; an NDJSON stream
 ends with <code>error</code>, even if rows have already been sent. A storage failure also
 makes readiness return 503 with <code>history: "unavailable"</code> and refuses new SQL
@@ -2038,9 +2755,16 @@ admissions until a successful restart. Cancellation still stops work
 immediately; its REST response acknowledges history or returns the recording
 error. Embedded synchronous <code>cancel</code>/<code>shutdown</code> users can await
 <code>flush_query_history</code>/<code>History::flush</code> for that acknowledgement.</p>
+<p>Keep <code>SQL_HISTORY_DIR</code> on a disk of its own, apart from <code>SQL_SPILL_DIR</code>, the
+node's intermediate storage and <code>SQL_RESULT_SPOOL_DIR</code>. Spills, staged outputs
+and spooled results can write gigabytes within seconds, and on a shared disk a
+history snapshot can wait behind them past the five-second bound; the node then
+refuses new SQL until it restarts.</p>
 <p>After a crash, unfinished execution is recorded as <code>owner_lost</code>. An already
 recorded execution success stays successful; if delivery was incomplete, its
-results become <code>discarded</code> and <code>owner_lost</code> is true. History does not rerun
+results become <code>discarded</code> and <code>owner_lost</code> is true. A replayable result
+committed to the spool (<code>spooled</code>) counts as delivered, although the spool
+itself does not survive the restart. History does not rerun
 queries, retain/replay result rows, or recover an owner. Old live
 status/results/cancel handles continue to return <code>owner_lost</code>. Availability
 depends on the node's retained directory; this is not replicated history or
@@ -2092,7 +2816,9 @@ estimates hold; queries that hold no such state, such as scans, filters and
 aggregations, which spill, never wait for memory. The last eighth of the pool
 stays for the operators that spill, which need memory to spill too (an
 aggregation sorts its state before writing it out), and for estimates that
-fall short. The first heavy query waiting for memory holds its place:
+fall short. (While queries run, the pool also keeps an eighth the other way:
+operators that spill leave it to reservations that cannot; see <strong>Memory</strong>.)
+The first heavy query waiting for memory holds its place:
 interactive queries are admitted next to it only within what it leaves. A
 query estimated to need more than those seven eighths runs when nothing else
 does. Estimates can be wrong, so the pool itself still enforces its limit, and
@@ -2206,6 +2932,26 @@ stages and their rows is in each query's <code>stats</code>, not in labels.</p>
 <td>gauge</td>
 <td>Pool members, this node included, ready to run tasks at the last probe.</td>
 </tr>
+<tr>
+<td><code>sql_worker_queued_requests</code></td>
+<td>gauge</td>
+<td>Capacity requests (pipeline reservations and staged task requests) waiting for this node's worker to free task slots.</td>
+</tr>
+<tr>
+<td><code>sql_worker_queued_task_slots</code></td>
+<td>gauge</td>
+<td>Task slots the waiting capacity requests ask for in all.</td>
+</tr>
+<tr>
+<td><code>sql_worker_queue_wait_seconds</code></td>
+<td>histogram</td>
+<td>How long each capacity request that got task slots waited for them, zero when they were free at once (1 ms to 300 s buckets).</td>
+</tr>
+<tr>
+<td><code>sql_worker_unserved_requests_total{reason}</code></td>
+<td>counter</td>
+<td>Capacity requests that left the queue without task slots: <code>expired</code> (they reached their wait limit), <code>cancelled</code> (their caller left) or <code>closed</code> (the worker began draining).</td>
+</tr>
 </tbody>
 </table>
 <p>Process memory (<code>process_resident_memory_bytes</code>) and CPU are exported as
@@ -2241,11 +2987,13 @@ SQL runtime or dataset opener, so the pools retain that recorder's handles.</p>
       <a class="ld-toc__h2" href="#query-pools">Query pools</a>
       <a class="ld-toc__h3" href="#leased-worker-registration">Leased worker registration</a>
       <a class="ld-toc__h3" href="#routing">Routing</a>
+      <a class="ld-toc__h3" href="#racing">Racing</a>
       <a class="ld-toc__h2" href="#tables">Tables</a>
       <a class="ld-toc__h2" href="#statements">Statements</a>
       <a class="ld-toc__h2" href="#api">API</a>
       <a class="ld-toc__h3" href="#submitting">Submitting</a>
       <a class="ld-toc__h3" href="#results">Results</a>
+      <a class="ld-toc__h3" href="#replayable-results">Replayable results</a>
       <a class="ld-toc__h3" href="#value-encodings">Value encodings</a>
       <a class="ld-toc__h3" href="#errors">Errors</a>
       <a class="ld-toc__h2" href="#query-lifecycle">Query lifecycle</a>

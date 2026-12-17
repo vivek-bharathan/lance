@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/community/project-specific/lance/python/">
+
 <link rel="icon" href="../../../../logo/logo.png">
 <link rel="stylesheet" href="../../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../../..">Home</a>
       <a class="ld-toptab" href="../../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../../guide/spark/">User Guide</a>
       <a class="ld-toptab" href="../../../../format/">Specification</a>
       <a class="ld-toptab" href="../../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../../integrations/">Integrations</a>
@@ -71,6 +72,11 @@
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
         
+    <a class="ld-sidenav__feature" href="../../../contributors/">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="16" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/><circle cx="9.5" cy="11" r="2.2"/><path d="M6.5 17.5c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/></svg>
+    <span>Contributor Roster</span>
+    <span class="ld-sidenav__feature-arrow" aria-hidden="true">→</span>
+  </a>
           <div class="ld-sidenav__group">
     <div class="ld-sidenav__label">Community</div>
       
@@ -107,6 +113,8 @@
     <a href="../rust/">Rust</a>
         
     <a class="active" href="./">Python</a>
+        
+    <a href="../java/">Java</a>
         
     <a href="../docs/">Docs</a>
       </div>
@@ -154,6 +162,11 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>make<span class="w"> </span><span class="nb">test</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>make<span class="w"> </span>integtest
 </span></code></pre></div></p>
+<p>To check formatting, linting, and types after installing the environment:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>uv<span class="w"> </span>run<span class="w"> </span>--no-sync<span class="w"> </span>make<span class="w"> </span>lint
+</span></code></pre></div>
+<p>Python type checks use <code>ty</code>. The checked files are configured under
+<code>[tool.ty.src]</code> in <code>pyproject.toml</code>.</p>
 <p>To run the tests on OS X, you may need to increase the default limit on the number of open files:
 <code>ulimit -n 2048</code></p>
       </article>
@@ -163,9 +176,9 @@
           <div class="ld-pagenav__k">← Previous</div>
           <div class="ld-pagenav__t">Rust</div>
         </a>
-        <a class="next" href="../docs/">
+        <a class="next" href="../java/">
           <div class="ld-pagenav__k">Next →</div>
-          <div class="ld-pagenav__t">Docs</div>
+          <div class="ld-pagenav__t">Java</div>
         </a>
       </div>
     </div>

@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/guide/update_join/">
+
 <link rel="icon" href="../../logo/logo.png">
 <link rel="stylesheet" href="../../assets/tokens.css">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../..">Home</a>
       <a class="ld-toptab" href="../../quickstart/">Getting Started</a>
-      <a class="ld-toptab active" href="../read_and_write/">User Guide</a>
+      <a class="ld-toptab active" href="../spark/">User Guide</a>
       <a class="ld-toptab" href="../../format/">Specification</a>
       <a class="ld-toptab" href="../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../integrations/">Integrations</a>
@@ -71,57 +72,217 @@
     </button>
     <aside class="ld-sidenav" id="ld-sidenav" aria-label="Section pages">
         
-        <div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Core Operations</div>
+          <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">User Guide</div>
       
+    <a href="https://docs.lancedb.com/" target="_blank" rel="noopener">LanceDB <span class="ext">↗</span></a>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">Apache Spark</div>
+      
+    <a href="../spark/">Welcome</a>
+      
+    <a href="../spark/install/">Install</a>
+      
+    <a href="../spark/config/">Config</a>
+      
+    <a href="../spark/performance/">Performance</a>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DDL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/ddl/create-namespace/">CREATE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/drop-namespace/">DROP NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/show-namespaces/">SHOW NAMESPACES</a>
+        
+    <a href="../spark/operations/ddl/describe-namespace/">DESCRIBE NAMESPACE</a>
+        
+    <a href="../spark/operations/ddl/create-table/">CREATE TABLE</a>
+        
+    <a href="../spark/operations/ddl/show-tables/">SHOW TABLES</a>
+        
+    <a href="../spark/operations/ddl/describe-table/">DESCRIBE TABLE</a>
+        
+    <a href="../spark/operations/ddl/alter-table/">ALTER TABLE</a>
+        
+    <a href="../spark/operations/ddl/set-unenforced-primary-key/">SET UNENFORCED PRIMARY KEY</a>
+        
+    <a href="../spark/operations/ddl/show-tblproperties/">SHOW TBLPROPERTIES</a>
+        
+    <a href="../spark/operations/ddl/drop-table/">DROP TABLE</a>
+        
+    <a href="../spark/operations/ddl/create-index/">CREATE INDEX</a>
+        
+    <a href="../spark/operations/ddl/drop-index/">DROP INDEX</a>
+        
+    <a href="../spark/operations/ddl/refresh-index/">REFRESH INDEX</a>
+        
+    <a href="../spark/operations/ddl/show-indexes/">SHOW INDEXES</a>
+        
+    <a href="../spark/operations/ddl/optimize-index/">OPTIMIZE INDEX</a>
+        
+    <a href="../spark/operations/ddl/create-branch/">CREATE BRANCH</a>
+        
+    <a href="../spark/operations/ddl/drop-branch/">DROP BRANCH</a>
+        
+    <a href="../spark/operations/ddl/show-branches/">SHOW BRANCHES</a>
+        
+    <a href="../spark/operations/ddl/create-tag/">CREATE TAG</a>
+        
+    <a href="../spark/operations/ddl/drop-tag/">DROP TAG</a>
+        
+    <a href="../spark/operations/ddl/show-tags/">SHOW TAGS</a>
+        
+    <a href="../spark/operations/ddl/optimize/">OPTIMIZE</a>
+        
+    <a href="../spark/operations/ddl/vacuum/">VACUUM</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DQL</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dql/select/">SELECT</a>
+        
+    <a href="../spark/operations/dql/fts/">Full-Text Search</a>
+        
+    <a href="../spark/operations/dql/vector-search/">VECTOR_SEARCH</a>
+        
+    <a href="../spark/operations/dql/search/">SEARCH</a>
+        
+    <a href="../spark/operations/dql/hybrid-search/">HYBRID_SEARCH</a>
+      </div>
+    </details>
+        
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>DML</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/operations/dml/insert-into/">INSERT INTO</a>
+        
+    <a href="../spark/operations/dml/insert-overwrite/">INSERT OVERWRITE</a>
+        
+    <a href="../spark/operations/dml/update/">UPDATE SET</a>
+        
+    <a href="../spark/operations/dml/delete/">DELETE FROM</a>
+        
+    <a href="../spark/operations/dml/add-columns/">ADD COLUMNS FROM</a>
+        
+    <a href="../spark/operations/dml/update-columns/">UPDATE COLUMNS FROM</a>
+      </div>
+    </details>
+      </div>
+    </details>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Vendors</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
+    <a href="../spark/vendors/databricks/">Databricks</a>
+      </div>
+    </details>
+  </div>
+        <div class="ld-sidenav__group">
+    <div class="ld-sidenav__label">PyLance</div>
+      
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Core Operations</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../read_and_write/">Read and Write</a>
-      
+        
     <a href="../data_types/">Data Types</a>
-      
+        
     <a href="../row_ids/">Stable Row IDs and Lineage</a>
-      
+        
     <a href="../blob/">Blob API</a>
-      
+        
     <a href="../json/">JSON Support</a>
-      
+        
     <a href="../data_evolution/">Data Evolution</a>
-      
+        
     <a href="../tags_and_branches/">Tags and Branches</a>
-  </div>
-        <div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Indexing and Search</div>
+      </div>
+    </details>
       
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Indexing and Search</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../indexing/">Overview</a>
-      
+        
     <a href="../scalar_indexing/">Scalar Indexes</a>
-      
+        
     <a href="../full_text_search/">Full-Text Search</a>
-      
+        
     <a href="../vector_search/">Vector Search</a>
-      
+        
     <a href="../tokenizer/">Tokenizers</a>
-  </div>
-        <div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Production and Maintenance</div>
+      </div>
+    </details>
       
+    <details class="ld-sidenav__sub" open="open">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Production and Maintenance</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../object_store/">Object Store Configuration</a>
-      
+        
     <a href="../performance/">Performance Guide</a>
-      
+        
     <a href="../observability/">Observability</a>
-      
+        
     <a class="active" href="./">Update Join Strategies</a>
-  </div>
-        <div class="ld-sidenav__group">
-    <div class="ld-sidenav__label">Advanced and Distributed</div>
+      </div>
+    </details>
       
+    <details class="ld-sidenav__sub">
+      <summary class="ld-sidenav__sub-toggle">
+        <span>Advanced and Distributed</span>
+        <svg class="ld-sidenav__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </summary>
+      <div class="ld-sidenav__sub-items">
+        
     <a href="../distributed_write/">Distributed Write</a>
-      
+        
     <a href="../distributed_indexing/">Distributed Indexing</a>
-      
+        
     <a href="../arrays/">Extension Arrays</a>
-      
+        
     <a href="../migration/">Migration Guide</a>
+      </div>
+    </details>
   </div>
     </aside>
 
@@ -129,6 +290,7 @@
       <div class="ld-crumbs">
         <span>Docs</span>
         <span>/</span><span>User Guide</span>
+        <span>/</span><span>PyLance</span>
         <span>/</span><span>Production and Maintenance</span>
         <span>/</span><b>Update Join Strategies</b>
       </div>
@@ -163,7 +325,7 @@ commit workflow.</p>
 <tr>
 <td><code>"hash"</code></td>
 <td><code>UpdateJoinStrategy::Hash</code></td>
-<td>Always builds the in-memory hash join. Hash thresholds, the external memory pool, and the temporary-disk limit do not constrain this strategy.</td>
+<td>Always builds the in-memory hash join for the RHS. Hash thresholds and the temporary-disk limit do not constrain this strategy, and <code>external_memory_pool_bytes</code> does not cap the in-memory RHS hash table, although LHS fragment decoding still honors the effective memory budget.</td>
 </tr>
 <tr>
 <td><code>"sort_merge"</code></td>
@@ -192,8 +354,8 @@ both of these conditions are true:</p>
 estimate includes Arrow buffers, join keys, and estimated per-row hash-table overhead, so it is not
 the serialized or on-disk size of the input. It is a selection estimate, not a hard memory limit.</p>
 <p>The external memory pool is not part of automatic strategy selection. Changing
-<code>external_memory_pool_bytes</code> controls the chosen sort-merge execution but does not change which
-strategy <code>auto</code> selects.</p>
+<code>external_memory_pool_bytes</code> controls the sort-merge DataFusion pool and LHS fragment-decode
+budgeting, but does not change which strategy <code>auto</code> selects.</p>
 <h2 id="python-usage">Python usage<a class="headerlink" href="#python-usage" title="Permanent link">&para;</a></h2>
 <p>The options are keyword arguments on <code>LanceFragment.update_columns</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">MIB</span> <span class="o">=</span> <span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span>
@@ -281,8 +443,8 @@ strategy <code>auto</code> selects.</p>
 <tr>
 <td><code>external_memory_pool_bytes</code></td>
 <td style="text-align: right;">See below</td>
-<td>Sort-merge</td>
-<td>Size of the DataFusion memory pool used by the external plan. It must be greater than zero.</td>
+<td>All strategies</td>
+<td>Size of the DataFusion memory pool used by sort-merge and the effective LHS fragment-decode budget for both hash and sort-merge. It must be greater than zero.</td>
 </tr>
 <tr>
 <td><code>max_temp_directory_bytes</code></td>
@@ -312,9 +474,23 @@ representations of the input. Required spill capacity can therefore be larger th
 in-memory execution.</p>
 </div>
 <h2 id="memory-behavior">Memory behavior<a class="headerlink" href="#memory-behavior" title="Permanent link">&para;</a></h2>
-<p><code>external_memory_pool_bytes</code> bounds memory registered by DataFusion operators. It does not place a
+<p><code>external_memory_pool_bytes</code> bounds memory registered by DataFusion operators (in <code>sort_merge</code>)
+and sets the LHS fragment-decode budget (in both <code>hash</code> and <code>sort_merge</code>). It does not place a
 hard bound on total resident set size (RSS). The process also contains input and output Arrow
 buffers, fragment readers and writers, runtime state, and memory retained by the system allocator.</p>
+<h3 id="legacy-format-oversized-unit-refusal">Legacy format oversized-unit refusal<a class="headerlink" href="#legacy-format-oversized-unit-refusal" title="Permanent link">&para;</a></h3>
+<p>When reading legacy Lance V1 fragments (whose row groups are indivisible) or legacy Lance V2.0
+fragments with an indivisible single row, compressed page, or eagerly-retained dictionary page
+that exceeds the effective memory budget, <code>update_columns</code> rejects the operation before reading
+or decoding the oversized payload instead of risking an out-of-memory kill:</p>
+<ul>
+<li><strong>Rust</strong>: returns <code>lance::Error::NotSupported</code>.</li>
+<li><strong>Python</strong>: raises <code>NotImplementedError</code>.</li>
+<li><strong>Java</strong>: throws <code>java.lang.UnsupportedOperationException</code>.</li>
+</ul>
+<p>To proceed on such legacy fragments, raise <code>external_memory_pool_bytes</code> (or <code>LANCE_MEM_POOL_SIZE</code>)
+to fit the indivisible unit, or rewrite the dataset/fragment to Lance V2.1+ format so rows can be
+streamed in bounded batches.</p>
 <p>On Linux systems using glibc, applications that need lower RSS can limit the number of allocator
 arenas before starting the process:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nv">MALLOC_ARENA_MAX</span><span class="o">=</span><span class="m">4</span><span class="w"> </span>python<span class="w"> </span>update_fragments.py
@@ -374,6 +550,7 @@ work. Plan memory and temporary-disk capacity for their combined usage.</p>
       <a class="ld-toc__h2" href="#rust-usage">Rust usage</a>
       <a class="ld-toc__h2" href="#configuration-reference">Configuration reference</a>
       <a class="ld-toc__h2" href="#memory-behavior">Memory behavior</a>
+      <a class="ld-toc__h3" href="#legacy-format-oversized-unit-refusal">Legacy format oversized-unit refusal</a>
       <a class="ld-toc__h2" href="#tuning-guidance">Tuning guidance</a>
       <a class="ld-toc__h2" href="#update-semantics-and-constraints">Update semantics and constraints</a>
     </aside>

@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/table/schema/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../integrations/">Integrations</a>
@@ -1043,7 +1044,10 @@ legacy behavior. Activation cannot recover an ID that an earlier version dropped
 must honor that state. A legacy manifest sets neither value. An activated manifest sets both. A manifest
 that sets only one is invalid. The reader flag for non-reusable field IDs must remain unset because the
 feature does not change read behavior.</p>
-<p>A dataset changes to non-reusable field IDs only through an explicit migration commit. Before activation,
+<p>A dataset changes to non-reusable field IDs through an explicit migration commit or atomically
+when allocating a clustering definition. The latter commit also sets <code>FLAG_OBJECT_METADATA</code>.
+Deployments that meet its <a href="../clustering/#reader-and-writer-compatibility">writer-compatibility requirement</a>
+already satisfy the operator precondition for this implicit activation. Before activation,
 operators must ensure that all clients that can write to the dataset enforce writer feature flags,
 rejecting writes when they do not support a required flag. Clients that ignore these flags must no
 longer write to the dataset: they may discard the high-water mark and allow field IDs to be reused.</p>

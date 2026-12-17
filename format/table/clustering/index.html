@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/table/clustering/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../integrations/">Integrations</a>
@@ -560,8 +561,14 @@ index segments can reference different definitions.</p>
 lineage, or 0 before the first allocation. A new definition gets
 <code>max_clustering_id + 1</code>, starting at 1, and updates the value in the same commit.
 Allocate against the latest manifest on each commit attempt. Removing definitions
-or restoring an older snapshot must not lower the value or make IDs reusable.
-Every definition's ID must be at most this value; <code>2^32 - 1</code> exhausts the ID space.</p>
+must not lower the value or make IDs reusable (see <a href="#restore">Restore</a> for
+restoring an older snapshot). Every definition's ID must be at most this value;
+<code>2^32 - 1</code> exhausts the ID space.</p>
+<p>A manifest with a non-zero <code>max_clustering_id</code> must set <code>max_allocated_field_id</code>
+and <code>FLAG_NON_REUSABLE_FIELD_IDS</code> in <code>writer_feature_flags</code>, even after all
+definitions have been removed. Allocating the first definition activates
+<a href="../schema/#field-id-assignment">non-reusable field IDs</a> in the same commit, so
+its columns cannot later name unrelated fields.</p>
 <p>Providers may store extra information in <code>Manifest.table_metadata</code>, using keys
 such as <code>&lt;provider&gt;.&lt;clustering_id&gt;.&lt;key&gt;</code>. Each provider defines its keys and values.</p>
 <h3 id="fragment-and-index-segment-information">Fragment and Index Segment Information<a class="headerlink" href="#fragment-and-index-segment-information" title="Permanent link">&para;</a></h3>
@@ -571,6 +578,14 @@ same manifest.</p>
 <a href="../#fragment-metadata">Fragment Metadata</a> and
 <a href="../../index/#index-segment-metadata">Index Segment Metadata</a> for their
 definitions and maintenance rules.</p>
+<h2 id="restore">Restore<a class="headerlink" href="#restore" title="Permanent link">&para;</a></h2>
+<p>A restored manifest must use the target snapshot's <code>Manifest.clustering</code> list
+unchanged. Definitions created in later snapshots must not be merged into it, so
+restored fragments and index segments keep the definitions they reference.</p>
+<p>Restore must not lower <code>Manifest.max_clustering_id</code> or make IDs reusable. The
+restored manifest's value must be the greater of the target snapshot's value and
+the latest manifest's value. The restored list may therefore end below this
+value; the next new definition is still allocated at <code>max_clustering_id + 1</code>.</p>
 <h2 id="reader-and-writer-compatibility">Reader and Writer Compatibility<a class="headerlink" href="#reader-and-writer-compatibility" title="Permanent link">&para;</a></h2>
 <p>Set <code>FLAG_OBJECT_METADATA</code> (<code>1 &lt;&lt; 17</code>) in a snapshot's <code>writer_feature_flags</code>
 if it contains any of the following:</p>
@@ -608,6 +623,7 @@ or change them to match the new configuration.</p>
       <a class="ld-toc__h2" href="#what-lance-stores">What Lance Stores</a>
       <a class="ld-toc__h3" href="#table-configuration">Table Configuration</a>
       <a class="ld-toc__h3" href="#fragment-and-index-segment-information">Fragment and Index Segment Information</a>
+      <a class="ld-toc__h2" href="#restore">Restore</a>
       <a class="ld-toc__h2" href="#reader-and-writer-compatibility">Reader and Writer Compatibility</a>
       <a class="ld-toc__h3" href="#legacy-column-level-hints">Legacy Column-Level Hints</a>
     </aside>

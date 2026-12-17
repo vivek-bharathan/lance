@@ -10,6 +10,7 @@
 <meta name="description" content="Documentation for Lance, an open lakehouse format for Multimodal AI">
 
 <link rel="canonical" href="https://lance.org/format/table/versioning/">
+
 <link rel="icon" href="../../../logo/logo.png">
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <link rel="stylesheet" href="../../../assets/site.css">
@@ -35,7 +36,7 @@
     <nav class="ld-topnav" aria-label="Sections">
       <a class="ld-toptab" href="../../..">Home</a>
       <a class="ld-toptab" href="../../../quickstart/">Getting Started</a>
-      <a class="ld-toptab" href="../../../guide/read_and_write/">User Guide</a>
+      <a class="ld-toptab" href="../../../guide/spark/">User Guide</a>
       <a class="ld-toptab active" href="../../">Specification</a>
       <a class="ld-toptab" href="../../../examples/python/llm_dataset_creation/">Examples</a>
       <a class="ld-toptab" href="../../../integrations/">Integrations</a>
@@ -714,7 +715,7 @@ they should return an "unsupported" error on any read or write operation.</p>
 <td><code>FLAG_LOCAL_FRAGMENT_ALIASES</code></td>
 <td>Yes</td>
 <td>Yes</td>
-<td>An index segment may set <code>IndexMetadata.local_fragment_aliases</code> to translate fragment IDs stored in its files. <code>fragment_bitmap</code> stores the committed fragment IDs. Both bits are set while any retained segment has a nonempty map, including when <code>fragment_bitmap</code> is empty, and both are cleared when none do. Unsupported until readers and index maintenance implement aliases. See <a href="../../index/#local-fragment-aliases">Local fragment aliases</a>.</td>
+<td>An index segment may set <code>IndexMetadata.local_fragment_aliases</code> to translate fragment IDs stored in its files. <code>fragment_bitmap</code> stores the committed fragment IDs. Both bits are set while any retained segment has a nonempty map, including when <code>fragment_bitmap</code> is empty, and both are cleared when none do. See <a href="../../index/#local-fragment-aliases">Local fragment aliases</a>.</td>
 </tr>
 <tr>
 <td><code>2^21</code></td>
@@ -744,11 +745,18 @@ they should return an "unsupported" error on any read or write operation.</p>
 <td>Yes</td>
 <td>Some retained index segment declares a nonzero <code>IndexMetadata.index_feature_flags</code>, the segment-level word naming the capabilities a client needs to use that segment.  See <a href="../../index/#index-feature-flags">Index feature flags</a>.</td>
 </tr>
+<tr>
+<td><code>2^25</code></td>
+<td><code>FLAG_INDEX_MINOR_VERSIONS</code></td>
+<td>No</td>
+<td>Yes</td>
+<td>The table records index <a href="../../index/#minor-version">minor versions</a> (<code>IndexMetadata.minor_version</code>). Set only on request, never cleared. Writers that do not record minor versions could leave a stale value on a rewritten segment. Readers ignore minor versions.</td>
+</tr>
 </tbody>
 </table>
 </div>
-<p>Bits 12, 20, 22, and 24 are reserved and remain unsupported. Bits 13, 16, 17, and 23 are supported. Bits at positions 25 and above are unknown. Unknown or unsupported flags cause implementations to reject the corresponding read or write operation with an "unsupported" error. The paired mixed-version, Managed Blob, zone write-seed, local fragment alias, Decimal32/Decimal64, and index segment feature flag reader and writer bits must each either both be set or both be clear. A half-set manifest is invalid. <code>FLAG_DELETION_FILE_PATHS</code> requires the writer bit whenever the reader bit is set.</p>
-<p>Committing schema metadata <code>lance.blob.managed = "true"</code> activates the Managed Blob capability, even without new blob files. Ordinary Blob v2 writes without this opt-in do not activate it. Once activated, removing the opt-in, removing Blob fields, or restoring an older snapshot does not clear it. Before activation, all maintenance clients must support Managed Blobs: the flag cannot revoke old handles or prevent older clients from running cleanup through an unflagged historical snapshot. See <a href="../../../guide/blob/#managed-objects-and-client-compatibility">client compatibility</a>.</p>
+<p>Bits 12, 22, 24, and 25 are reserved and remain unsupported. Bits 13, 16, 17, 20, and 23 are supported. Bits at positions 26 and above are unknown. Unknown or unsupported flags cause implementations to reject the corresponding read or write operation with an "unsupported" error. The paired mixed-version, Managed Blob, zone write-seed, local fragment alias, Decimal32/Decimal64, and index segment feature flag reader and writer bits must each either both be set or both be clear. A half-set manifest is invalid. <code>FLAG_DELETION_FILE_PATHS</code> requires the writer bit whenever the reader bit is set.</p>
+<p>Once <code>FLAG_MANAGED_BLOBS</code> is activated, removing Blob fields or restoring an older snapshot does not clear it. Before activation, all maintenance clients must support Managed Blobs: the flag cannot revoke old handles or prevent older clients from running cleanup through an unflagged historical snapshot. Writer defaults and configuration controls are described in <a href="../../../guide/blob/#managed-objects-and-client-compatibility">client compatibility</a>.</p>
       </article>
 
       <div class="ld-pagenav">
