@@ -428,6 +428,9 @@ reduces or retries request rates.</p>
 those related to indices. These events are NOT emitted when the index is loaded from
 the in-memory cache. Correct cache utilization is important for performance and these
 events are intended to help you debug cache usage.</p>
+<p>BTree indices emit a <code>load_scalar_part</code> event for every page they load, so those events are at
+the <code>debug</code> level. To see them in <code>pylance</code>, set <code>LANCE_TRACING=debug</code> and
+<code>LANCE_LOG="warn,lance::events::io_events=debug"</code>.</p>
 <table>
 <thead>
 <tr>
@@ -569,7 +572,7 @@ details see <a href="../../format/table/transaction/#conflict-resolution">confli
 <p>Tune storage request concurrency separately from the compute thread pool. An object store's default
 I/O parallelism is 8 for local storage and 64 for cloud storage. To change it, set
 <code>LANCE_IO_THREADS</code> to a positive integer before opening the dataset. Each store reads the
-environment at construction; an explicit Rust <code>ObjectStoreParams::io_parallelism</code> takes precedence.
+environment at construction; an explicit Rust <code>StorageParams::io_parallelism</code> takes precedence.
 This setting controls how many I/O requests operations can issue in parallel, not how many OS
 threads Lance creates. When increasing concurrency, you may also need to increase <code>io_buffer_size</code>.</p>
 <p>The compute thread pool is used for performing computations on data. The number of threads in the
@@ -1045,6 +1048,29 @@ valuable for tables that are continuously ingesting data while also maintaining 
 <p>To enable the FRI, set <code>defer_index_remap=True</code> when compacting:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">dataset</span><span class="o">.</span><span class="n">optimize</span><span class="o">.</span><span class="n">compact_files</span><span class="p">(</span><span class="n">defer_index_remap</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </span></code></pre></div>
+<h4 id="tables-with-stable-row-ids">Tables with stable row IDs<a class="headerlink" href="#tables-with-stable-row-ids" title="Permanent link">&para;</a></h4>
+<p>On a table with <a href="../row_ids/">stable row IDs</a>, every index must store row addresses <strong>and</strong> apply
+the FRI when loaded. The <a href="../indexing/#inspect-indexes-and-index-coverage"><code>results_are_row_addrs</code> flag</a> in each segment's statistics
+checks only the first requirement. If Lance cannot verify both, <code>compact_files</code> fails with
+<code>Cannot compact with defer_index_remap</code> and lists the blocking indices and reasons.</p>
+<ul>
+<li>Current BTree, Bitmap, LabelList, ListElement, NGram, RTree, ZoneMap, BloomFilter and
+  inverted (full-text) indices support deferred remapping when they store row addresses.</li>
+<li>JSON (including JSON over BTree), FM and MinHash LSH indices block deferred remapping
+  even when every segment reports <code>results_are_row_addrs=True</code>. Rebuilding the same index type
+  does not change this.</li>
+<li>Older segments may store stable row IDs or lack index details. For a supported scalar type,
+  rebuild the index with its original options and <code>replace=True</code>. Lance also rejects index
+  types and versions it cannot read.</li>
+<li>Vector indices on these tables store stable row IDs by default.</li>
+</ul>
+<p>If an index blocks deferred remapping, use <code>dataset.optimize.compact_files(defer_index_remap=False)</code>
+only when the FRI has no pending remaps from an earlier compaction.</p>
+<p>Deferred compaction on a table with stable row IDs also changes which readers can open it. The
+first such compaction sets a <a href="../../format/index/system/frag_reuse/#stable-row-ids">feature flag</a>,
+and Lance releases older than 17 cannot open that version or any later one. Rebuilding the indices
+and running <code>cleanup_frag_reuse_index()</code> does not lift this: the table keeps its FRI entry, so the
+flag stays set. Upgrade every reader and writer before the first deferred compaction.</p>
 <p>Rust callers can open the FRI for the dataset version they have loaded with
 <code>Dataset::frag_reuse_index()</code>, which returns <code>None</code> when that version has no FRI. The returned
 index exposes the raw remap: a physical row address is either unmapped, deleted by a recorded
